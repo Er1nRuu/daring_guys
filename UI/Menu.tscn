@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ysx7saf363ga"]
+
+[ext_resource type="Script" uid="uid://c873hx8qgbbjx" path="res://Scripts/main_menu.gd" id="1_6pedr"]
+[ext_resource type="Script" uid="uid://dbjlsoo1flrmj" path="res://Scripts/menu.gd" id="1_syfuq"]
+[ext_resource type="PackedScene" uid="uid://cfxq1kwrgqd4y" path="res://UI/SettingsMenu.tscn" id="2_6pedr"]
+[ext_resource type="PackedScene" uid="uid://c1p4i6f0cjywa" path="res://UI/ExitDialog.tscn" id="4_s2c3o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_beu5a"]
+font_size = 50
+
+[node name="Menu" type="Control" unique_id=512822715]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 24
+size_flags_vertical = 17
+script = ExtResource("1_syfuq")
+
+[node name="Main" type="Control" parent="." unique_id=148209751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Main" unique_id=267556214]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19607843, 0.19607843, 0.19607843, 0.19607843)
+
+[node name="Label" type="Label" parent="Main" unique_id=657523065]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -147.0
+offset_top = 100.0
+offset_right = 147.0
+offset_bottom = 169.0
+grow_horizontal = 2
+text = "Игра Года!!!"
+label_settings = SubResource("LabelSettings_beu5a")
+
+[node name="MainMenu" type="VBoxContainer" parent="Main" unique_id=1672146247]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.5
+offset_top = -50.5
+offset_right = 48.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6pedr")
+
+[node name="play_button" type="Button" parent="Main/MainMenu" unique_id=799721004]
+layout_mode = 2
+text = "Играть"
+
+[node name="settings_button" type="Button" parent="Main/MainMenu" unique_id=1030129998]
+layout_mode = 2
+text = "Настройки"
+
+[node name="quit_button" type="Button" parent="Main/MainMenu" unique_id=1883035247]
+layout_mode = 2
+text = "Выход"
+
+[node name="SettingsPanel" parent="." unique_id=1563475127 instance=ExtResource("2_6pedr")]
+visible = false
+layout_mode = 1
+
+[node name="ExitDialog" parent="." unique_id=430454266 instance=ExtResource("4_s2c3o")]
+visible = false
+layout_mode = 1

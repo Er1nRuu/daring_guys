@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c1p4i6f0cjywa"]
+
+[ext_resource type="Script" uid="uid://bx12d47ktbrs6" path="res://Scripts/ExitDialog.gd" id="1_ikf0f"]
+
+[node name="ExitDialog" type="Control" unique_id=430454266]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ikf0f")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=543210956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0234375, 0.0234375, 0.0234375, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=733674975]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -29.0
+offset_right = 129.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1412115679]
+layout_mode = 2
+text = "Вы уверены, что хотите выйти?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1402773313]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ExitYes" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1990709910]
+layout_mode = 2
+text = "   Да   "
+
+[node name="ExitNo" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1718895956]
+layout_mode = 2
+text = "  Нет  "

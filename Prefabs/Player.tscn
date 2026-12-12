@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://rqhi7fv3e1yf"]
+
+[ext_resource type="Script" uid="uid://c6ck8mfk04tck" path="res://Scripts/movement.gd" id="1_rcsgg"]
+[ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="2_q6khf"]
+[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/DebugOverlay.gd" id="3_kk4ps"]
+[ext_resource type="AudioStream" uid="uid://dtevfl36rhgc0" path="res://Assets/trakDance.wav" id="4_3c56n"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
+radius = 0.31347656
+height = 2.4904785
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1583780922]
+script = ExtResource("1_rcsgg")
+
+[node name="теркель" parent="." unique_id=587276972 instance=ExtResource("2_q6khf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
+
+[node name="GeneralSkeleton" parent="теркель/Armature" parent_id_path=PackedInt32Array(587276972, 1097965184) index="0" unique_id=1407197822]
+bones/0/position = Vector3(-0.0009409527, 0.76523197, 0.0014953002)
+bones/0/rotation = Quaternion(0.017044485, 0.016739398, 0.0069317212, 0.9996906)
+bones/1/rotation = Quaternion(0.08796095, 0.2375693, 0.9671564, -0.020787297)
+bones/2/rotation = Quaternion(0.02693867, 0.8637556, -0.5018169, -0.037154134)
+bones/3/rotation = Quaternion(-0.011954065, 0.6848714, -0.72845656, 0.012627529)
+bones/4/rotation = Quaternion(-4.1180112e-05, 0.997302, 0.07340496, -0.00067727343)
+bones/6/rotation = Quaternion(-0.062335256, 0.061808042, 0.9960578, -0.012768745)
+bones/7/rotation = Quaternion(0.025774304, 0.98362696, -0.17597334, 0.029106751)
+bones/8/rotation = Quaternion(0.00069706363, 0.6015916, -0.7988023, -0.0014229178)
+bones/9/rotation = Quaternion(1.1195256e-08, 0.99905896, 0.043373346, -3.7537035e-08)
+bones/11/rotation = Quaternion(0.053752687, -0.011559012, -0.0082395915, 0.9984534)
+bones/12/rotation = Quaternion(0.021565802, -0.021340422, 0.010288947, 0.9994867)
+bones/13/rotation = Quaternion(0.021317359, -0.02097286, 0.0112591395, 0.99948937)
+bones/14/rotation = Quaternion(0.5109854, 0.4648947, 0.6029497, -0.39902198)
+bones/15/rotation = Quaternion(0.14800479, 0.84598035, -0.48361927, -0.16889176)
+bones/16/rotation = Quaternion(0.06815013, -0.703815, 0.06815013, 0.7038151)
+bones/17/rotation = Quaternion(0.04083135, 0.7215778, -0.088362895, 0.6854562)
+bones/18/rotation = Quaternion(0.15304182, -0.013670893, 0.038813267, 0.9873626)
+bones/19/rotation = Quaternion(0.13135117, -8.940695e-08, -0.013460485, 0.9912445)
+bones/20/rotation = Quaternion(0.13135134, 1.937151e-07, -0.013460606, 0.99124455)
+bones/22/rotation = Quaternion(-0.0041984674, 0.018570649, -0.0021493712, 0.9998164)
+bones/23/rotation = Quaternion(-0.028483177, 0.03905375, -0.017458748, 0.99867857)
+bones/25/rotation = Quaternion(0.5409764, -0.4392463, -0.58576274, -0.4138713)
+bones/26/rotation = Quaternion(-0.2139256, 0.8779564, -0.4103685, 0.122581616)
+bones/27/rotation = Quaternion(0.14217609, 0.69266576, -0.14217612, 0.6926659)
+bones/28/rotation = Quaternion(0.04255499, -0.6979529, 0.030131642, 0.714243)
+bones/29/rotation = Quaternion(0.17951976, 0.01604426, -0.038425684, 0.9828727)
+bones/30/rotation = Quaternion(0.20563066, -7.450579e-08, 0.016751166, 0.9784863)
+bones/31/rotation = Quaternion(0.09132055, -1.4901159e-08, 0.0074388674, 0.99579376)
+
+[node name="Куб" parent="теркель/Armature/GeneralSkeleton" index="0" unique_id=275385825]
+layers = 7
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=484339229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 1, -1.4901161e-08, -1.2410042, -1.1920929e-07)
+
+[node name="Dance_Camera" type="Camera3D" parent="CameraPivot" unique_id=1904816301]
+transform = Transform3D(0.99691725, 0.07845919, -1.4222536e-07, -0.06653709, 0.8454338, 0.52991927, 0.041577157, -0.5282856, 0.8480481, 1.4901161e-08, 2.2580395, 2.5921814)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/Dance_Camera" unique_id=966687518]
+script = ExtResource("3_kk4ps")
+
+[node name="FPV_Camera" type="Camera3D" parent="CameraPivot" unique_id=544744395]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.01378037, 1.7952371, 0.22562075)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/FPV_Camera" unique_id=1880766993]
+script = ExtResource("3_kk4ps")
+
+[node name="Death_Camera" type="Camera3D" parent="CameraPivot" unique_id=283433161]
+transform = Transform3D(-1, 7.1054274e-15, -8.7422784e-08, -4.686032e-08, 0.84420556, 0.53601956, 7.3802795e-08, 0.53601956, -0.84420556, 0.21746184, 2.5148287, -1.6067829)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/Death_Camera" unique_id=1512713331]
+script = ExtResource("3_kk4ps")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1719878734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, -1.1920929e-07)
+shape = SubResource("CapsuleShape3D_ykrsh")
+
+[node name="DanceMusic" type="AudioStreamPlayer3D" parent="." unique_id=1749966933]
+stream = ExtResource("4_3c56n")
+volume_db = 5.0
+pitch_scale = 1.1
+
+[editable path="теркель"]

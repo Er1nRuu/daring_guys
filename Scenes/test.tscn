@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dnanfof4yv8nr"]
+
+[ext_resource type="Texture2D" uid="uid://dvhbhtoiwqrgo" path="res://Assets/testTexture.png" id="1_ys1qc"]
+[ext_resource type="PackedScene" uid="uid://rqhi7fv3e1yf" path="res://Prefabs/Player.tscn" id="2_35xla"]
+[ext_resource type="Script" uid="uid://duqsfww4l0ntw" path="res://Scripts/test_anim.gd" id="3_i3aeo"]
+[ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
+albedo_texture = ExtResource("1_ys1qc")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ppyta"]
+size = Vector3(44.64087, 1, 43.413925)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uqi0"]
+albedo_texture = ExtResource("1_ys1qc")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
+radius = 0.31347656
+height = 2.4904785
+
+[node name="Node3D" type="Node3D" unique_id=1951874026]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1785617809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 0, 10.836151)
+size = Vector3(44.55667, 1, 44.464294)
+material = SubResource("StandardMaterial3D_8uh7m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=486201081]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=1393052364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037719727, 0, -0.44139862)
+shape = SubResource("BoxShape3D_ppyta")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=742353169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 7.6710415, 32.429337)
+size = Vector3(44.55667, 14.352539, 1.2779236)
+material = SubResource("StandardMaterial3D_6uqi0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2" unique_id=485660580]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=1326933919]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -7.45578, 0)
+shape = SubResource("BoxShape3D_ppyta")
+
+[node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17963807, 2.0866864, 0.05163634)
+
+[node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
+transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)
+script = ExtResource("3_i3aeo")
+
+[node name="теркель" parent="CharacterBody3D2" unique_id=587276972 instance=ExtResource("4_5wyu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
+
+[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(587276972, 1407197822) index="0" unique_id=275385825]
+layers = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=2056438703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7862619, 0, 0.074863434)
+shape = SubResource("CapsuleShape3D_ykrsh")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1259586614]
+transform = Transform3D(1, 0, 0, 0, -0.7708885, 0.6369701, 0, -0.6369701, -0.7708885, -4.754883, 18.325193, 1.1960917)
+light_energy = 50.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+light_bake_mode = 0
+shadow_bias = 0.1
+shadow_normal_bias = 0.1
+spot_range = 50.535553
+spot_angle = 32.829597
+
+[editable path="CharacterBody3D2/теркель"]
