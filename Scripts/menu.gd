@@ -42,3 +42,12 @@ func _on_exit_confirmed() -> void:
 
 func _on_exit_cancelled() -> void:
 	pass
+
+
+func _on_test_pressed() -> void:
+		# Возвращаем захват мыши для игры
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	# Загружаем сцену с тестовой генерацией
+	# Если твоя тестовая сцена называется иначе, поменяй путь здесь:
+	get_tree().change_scene_to_file("res://Scenes/LocationTest.tscn")
