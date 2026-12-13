@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dnanfof4yv8nr"]
 
 [ext_resource type="Texture2D" uid="uid://dvhbhtoiwqrgo" path="res://Assets/testTexture.png" id="1_ys1qc"]
-[ext_resource type="PackedScene" uid="uid://rqhi7fv3e1yf" path="res://Prefabs/Player.tscn" id="2_35xla"]
 [ext_resource type="Script" uid="uid://duqsfww4l0ntw" path="res://Scripts/test_anim.gd" id="3_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
 
@@ -41,9 +40,6 @@ material = SubResource("StandardMaterial3D_6uqi0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=1326933919]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -7.45578, 0)
 shape = SubResource("BoxShape3D_ppyta")
-
-[node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17963807, 2.0866864, 0.05163634)
 
 [node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
 transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)

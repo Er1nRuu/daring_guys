@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://0rdr3trw6f41"]
+
+[ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://Scripts/Generation/MonsterSpawner.gd" id="1_0ersy"]
+[ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/Generation/BunkerGenerator.gd" id="1_jst35"]
+[ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/CameraFree.gd" id="2_3hds6"]
+[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/DebugOverlay.gd" id="3_wngcx"]
+
+[node name="LocationTest_tscn" type="Node3D" unique_id=102885458]
+
+[node name="MonsterSpawner" type="Node3D" parent="." unique_id=148211236]
+script = ExtResource("1_0ersy")
+
+[node name="Generator" type="Node3D" parent="." unique_id=305996833]
+script = ExtResource("1_jst35")
+corridors_per_day = 15
+rooms_per_day = 1
+grid_size = Vector2i(60, 60)
+cell_size = 1.0
+room_side_chance = 0.2
+lamp_corridor_chance = 0.1
+enable_light_shadows = true
+monster_spawner_path = NodePath("../MonsterSpawner")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1202357659]
+fov = 91.7
+size = 100.0
+script = ExtResource("2_3hds6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D" unique_id=1784437548]
+script = ExtResource("3_wngcx")
