@@ -1,8 +1,19 @@
 extends CharacterBody3D
 
-@export var walk_speed := 4.0
-@export var run_speed := 7.0
-@export var gravity := 9.8
+@export var walk_speed := 5.0
+@export var run_speed := 10.0
+@export var gravity := 12
+@export var jump_force := 5.0           # сила прыжка
+@export var max_jumps := 1              # двойной прыжок
+@export var coyote_time := 0.1          # окно после схода с края (сек)
+@export var jump_buffer_time := 0.1     # буфер нажатия прыжка (сек)
+@export var jump_hold_multiplier := 0.5 # удержание прыжка = выше (0.5 = +50% высоты)
+@export var orbit_sensitivity := 0.005
+@export var orbit_min_height: float = 0.3
+
+@export var dance_orbit_radius: float = 3.5
+@export var orbit_look_at_height: float = 1.6
+@export var camera_near: float = 0.001
 
 var mouse_sensitivity := 0.002
 
@@ -22,6 +33,7 @@ var anim_death := "mixamo_com_012"
 @onready var dance_camera: Camera3D = null
 @onready var death_camera: Camera3D = null
 @onready var dance_music: AudioStreamPlayer3D = null
+@onready var dance_spring: SpringArm3D = null
 
 var active_camera: Camera3D = null
 
@@ -32,36 +44,43 @@ var active_camera: Camera3D = null
 var camera_yaw := 0.0
 var camera_pitch := 0.0
 
-@export var orbit_sensitivity := 0.005
-
 var orbit_initialized := false
-var orbit_start_position: Vector3
-var orbit_start_angle: float
-var orbit_start_rotation_x: float
-var orbit_radius: float
-var orbit_height: float
-var orbit_angle_offset: float = 0.0
+var orbit_yaw: float = 0.0
+var orbit_pitch: float = 0.0
+const ORBIT_CENTER_HEIGHT := 1.5
+
+# Прыжки
+var jumps_left: int = 0
+var coyote_timer: float = 0.0
+var jump_buffer_timer: float = 0.0
+var is_holding_jump: bool = false
 
 var pause_menu_scene = preload("res://UI/PauseMenu.tscn")
 
 func _ready() -> void:
-	# ВАЖНО: чтобы получать ввод даже на паузе
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Устанавливаем начальный поворот персонажа (смотрит вперёд)
-	rotation.y = 0.0
-	camera_yaw = 0.0
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
 	mouse_sensitivity = SettingsManager.sensitivity
+	camera_yaw = rotation.y
+	camera_pitch = 0.0
 	
 	fpv_camera = find_child("FPV_Camera", true, false) as Camera3D
 	dance_camera = find_child("Dance_Camera", true, false) as Camera3D
 	death_camera = find_child("Death_Camera", true, false) as Camera3D
 	dance_music = find_child("DanceMusic", true, false) as AudioStreamPlayer3D
+	dance_spring = find_child("DanceSpring", true, false) as SpringArm3D
 	
 	if not fpv_camera and not dance_camera and not death_camera:
 		printerr("Камеры не найдены!")
 		return
+	
+	if fpv_camera:
+		fpv_camera.near = camera_near
+	if dance_camera:
+		dance_camera.near = camera_near
+	if death_camera:
+		death_camera.near = camera_near
 	
 	anim_player = find_child("AnimationPlayer", true, false) as AnimationPlayer
 	setup_animation_loops()
@@ -79,11 +98,13 @@ func _ready() -> void:
 	if fpv_camera:
 		fpv_camera.fov = SettingsManager.fov
 	
+	jumps_left = max_jumps
+	
 	switch_camera(fpv_camera)
-	print("✅ Игрок готов. process_mode = ", process_mode)
 
 func _on_music_finished() -> void:
-	dance_music.play()
+	if dance_music:
+		dance_music.play()
 
 func switch_camera(new_camera: Camera3D) -> void:
 	if not new_camera:
@@ -105,13 +126,25 @@ func setup_animation_loops() -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead or is_cursor_visible or is_paused:
 		return
-
+	
+	# Гравитация
 	if not is_on_floor():
 		velocity += Vector3.DOWN * gravity * delta
 	
+	# Coyote time: если на земле — сбрасываем таймер и прыжки
+	if is_on_floor():
+		coyote_timer = coyote_time
+		jumps_left = max_jumps
+	else:
+		coyote_timer -= delta
+	
+	# Jump buffer таймер
+	if jump_buffer_timer > 0:
+		jump_buffer_timer -= delta
+	
+	# Движение
 	if not is_dancing:
 		var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-		
 		var direction := Vector3.ZERO
 		if input_dir.y != 0:
 			direction = transform.basis.z * input_dir.y
@@ -130,7 +163,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, walk_speed)
 		velocity.z = move_toward(velocity.z, 0, walk_speed)
-
+	
+	# Прыжок: если есть буфер и можно прыгнуть
+	if jump_buffer_timer > 0 and (coyote_timer > 0 or jumps_left > 0):
+		_do_jump()
+		jump_buffer_timer = 0.0
+	
+	# Удержание прыжка (переменная высота)
+	if is_holding_jump and velocity.y > 0:
+		velocity.y += gravity * jump_hold_multiplier * delta
+	
 	move_and_slide()
 	update_animations()
 	
@@ -138,34 +180,40 @@ func _physics_process(delta: float) -> void:
 		fpv_camera.global_rotation.y = rotation.y
 		fpv_camera.global_rotation.x = camera_pitch
 	
-	if is_dancing and dance_camera:
+	if is_dancing and dance_camera and dance_spring:
+		var center := global_position + Vector3(0, ORBIT_CENTER_HEIGHT, 0)
+		var look_target := global_position + Vector3(0, orbit_look_at_height, 0)
+		
 		if not orbit_initialized:
-			orbit_start_position = dance_camera.global_position
-			orbit_start_rotation_x = dance_camera.global_rotation.x
-			var init_center: Vector3 = global_position + Vector3(0, 1.5, 0)
-			var offset: Vector3 = orbit_start_position - init_center
-			orbit_radius = offset.length()
-			orbit_height = orbit_start_position.y
-			orbit_start_angle = atan2(offset.z, offset.x)
+			var off := dance_camera.global_position - center
+			orbit_yaw = atan2(off.x, off.z)
+			var horiz := Vector2(off.x, off.z).length()
+			orbit_pitch = clamp(atan2(off.y, horiz), deg_to_rad(-89.0), deg_to_rad(89.0))
 			orbit_initialized = true
 		
-		var center: Vector3 = global_position + Vector3(0, 1.5, 0)
-		var current_angle: float = orbit_start_angle + orbit_angle_offset
+		var min_pitch := asin(clamp((orbit_min_height - center.y) / dance_orbit_radius, -1.0, 1.0))
+		orbit_pitch = clamp(orbit_pitch, min_pitch, deg_to_rad(89.0))
 		
-		var orbit_pos: Vector3 = Vector3(
-			center.x + cos(current_angle) * orbit_radius,
-			orbit_height,
-			center.z + sin(current_angle) * orbit_radius
-		)
+		var cp := cos(orbit_pitch)
+		var dir := Vector3(cp * sin(orbit_yaw), sin(orbit_pitch), cp * cos(orbit_yaw))
+		var desired := center + dir * dance_orbit_radius
 		
-		dance_camera.global_position = orbit_pos
-		dance_camera.look_at(center, Vector3.UP)
-		dance_camera.global_rotation.x = orbit_start_rotation_x
+		dance_spring.global_position = center
+		dance_spring.look_at(desired, Vector3.UP)
+		dance_spring.spring_length = dance_orbit_radius
+		
+		dance_camera.look_at(look_target, Vector3.UP)
+
+func _do_jump() -> void:
+	velocity.y = jump_force
+	if jumps_left > 0:
+		jumps_left -= 1
+	coyote_timer = 0.0
+	print("🦘 Прыжок! Осталось: ", jumps_left)
 
 func update_animations() -> void:
 	if not anim_player:
 		return
-	
 	var cur_speed: float = velocity.length()
 	var is_running: bool = Input.is_action_pressed("run")
 	var target_anim := ""
@@ -186,11 +234,7 @@ func update_animations() -> void:
 		current_animation = target_anim
 
 func _unhandled_input(event: InputEvent) -> void:
-	# ОТЛАДКА: раскомментируй, если пауза всё ещё не работает
-	# print("Ввод получен: ", event)
-	
 	if event.is_action_pressed("ui_cancel"):
-		print("🔴 ESC нажат! is_paused = ", is_paused)
 		toggle_pause()
 		return
 	
@@ -200,20 +244,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and active_camera == fpv_camera and not is_cursor_visible:
 		camera_yaw -= event.relative.x * mouse_sensitivity
 		rotation.y = camera_yaw
-		
 		camera_pitch -= event.relative.y * mouse_sensitivity
 		camera_pitch = clamp(camera_pitch, deg_to_rad(-85.0), deg_to_rad(85.0))
 	
 	if event is InputEventMouseMotion and is_dancing and not is_cursor_visible:
-		orbit_angle_offset += event.relative.x * orbit_sensitivity
-
+		orbit_yaw -= event.relative.x * orbit_sensitivity
+		orbit_pitch += event.relative.y * orbit_sensitivity
+		orbit_pitch = clamp(orbit_pitch, deg_to_rad(-89.0), deg_to_rad(89.0))
+	
+	# Прыжок: нажатие = буфер, удержание = переменная высота
+	if event.is_action_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+		is_holding_jump = true
+	if event.is_action_released("jump"):
+		is_holding_jump = false
+	
 	if event.is_action_pressed("dance"):
 		toggle_dance()
 
 func toggle_pause() -> void:
 	is_paused = !is_paused
 	get_tree().paused = is_paused
-	print("⏸️ Пауза: ", is_paused)
 	
 	if is_paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -226,7 +277,6 @@ func toggle_pause() -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 		if has_node("PauseMenuInstance"):
 			get_node("PauseMenuInstance").queue_free()
-		
 		mouse_sensitivity = SettingsManager.sensitivity
 		if fpv_camera:
 			fpv_camera.fov = SettingsManager.fov
@@ -257,7 +307,6 @@ func toggle_dance() -> void:
 		switch_camera(fpv_camera)
 		play_animation("Idle")
 		orbit_initialized = false
-		orbit_angle_offset = 0.0
 		if dance_music:
 			dance_music.stop()
 

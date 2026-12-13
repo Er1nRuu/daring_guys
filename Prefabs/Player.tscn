@@ -6,11 +6,12 @@
 [ext_resource type="AudioStream" uid="uid://dtevfl36rhgc0" path="res://Assets/trakDance.wav" id="4_3c56n"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
-radius = 0.31347656
-height = 2.4904785
+radius = 0.5292969
+height = 2.430725
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1583780922]
 script = ExtResource("1_rcsgg")
+gravity = 12.0
 
 [node name="теркель" parent="." unique_id=587276972 instance=ExtResource("2_q6khf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
@@ -52,26 +53,35 @@ layers = 7
 [node name="CameraPivot" type="Node3D" parent="." unique_id=484339229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 1, -1.4901161e-08, -1.2410042, -1.1920929e-07)
 
-[node name="Dance_Camera" type="Camera3D" parent="CameraPivot" unique_id=1904816301]
-transform = Transform3D(0.99691725, 0.07845919, -1.4222536e-07, -0.06653709, 0.8454338, 0.52991927, 0.041577157, -0.5282856, 0.8480481, 1.4901161e-08, 2.2580395, 2.5921814)
-
-[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/Dance_Camera" unique_id=966687518]
-script = ExtResource("3_kk4ps")
-
 [node name="FPV_Camera" type="Camera3D" parent="CameraPivot" unique_id=544744395]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.01378037, 1.7952371, 0.22562075)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.014, 1.9, 0.226)
+near = 0.001
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/FPV_Camera" unique_id=1880766993]
 script = ExtResource("3_kk4ps")
 
 [node name="Death_Camera" type="Camera3D" parent="CameraPivot" unique_id=283433161]
-transform = Transform3D(-1, 7.1054274e-15, -8.7422784e-08, -4.686032e-08, 0.84420556, 0.53601956, 7.3802795e-08, 0.53601956, -0.84420556, 0.21746184, 2.5148287, -1.6067829)
+transform = Transform3D(-1, 7.1054274e-15, -8.7422784e-08, -3.4996177e-08, 0.9163799, 0.4003096, 8.0112486e-08, 0.4003096, -0.9163799, 0.21746184, 2.318894, -2.761951)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/Death_Camera" unique_id=1512713331]
 script = ExtResource("3_kk4ps")
 
+[node name="DanceSpring" type="SpringArm3D" parent="CameraPivot" unique_id=869761231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 7.1054274e-15, 0, 1, 1.4901161e-08, 1.2410042, 1.1920929e-07)
+spring_length = 3.5
+margin = 0.2
+
+[node name="Dance_Camera" type="Camera3D" parent="CameraPivot/DanceSpring" unique_id=1904816301]
+transform = Transform3D(1, 0, 7.1054274e-15, 0, 1, 0, -7.1054274e-15, 0, 1, -1.4901161e-08, -0.24100423, 0.9999999)
+current = true
+fov = 45.0
+near = 0.001
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/DanceSpring/Dance_Camera" unique_id=966687518]
+script = ExtResource("3_kk4ps")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1719878734]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 1, 0, 0, -1.1920929e-07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -7.1054274e-15, 0, 1, 0, -0.014190674, 0.24741414)
 shape = SubResource("CapsuleShape3D_ykrsh")
 
 [node name="DanceMusic" type="AudioStreamPlayer3D" parent="." unique_id=1749966933]

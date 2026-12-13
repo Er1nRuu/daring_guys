@@ -8,9 +8,6 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
 albedo_texture = ExtResource("1_ys1qc")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ppyta"]
-size = Vector3(44.64087, 1, 43.413925)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uqi0"]
 albedo_texture = ExtResource("1_ys1qc")
 
@@ -22,37 +19,38 @@ height = 2.4904785
 
 [node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2609584, 0)
+gravity = 12
+orbit_min_height = 0.0
+dance_orbit_radius = 4.0
+orbit_look_at_height = 0.0
+
+[node name="теркель" parent="CharacterBody3D" index="0" unique_id=587276972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Dance_Camera" parent="CharacterBody3D/CameraPivot/DanceSpring" parent_id_path=PackedInt32Array(1583780922, 869761231) index="0" unique_id=1904816301]
+fov = 70.0
+near = 1.81
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1785617809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 0, 10.836151)
+use_collision = true
 size = Vector3(44.55667, 1, 44.464294)
 material = SubResource("StandardMaterial3D_8uh7m")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D" unique_id=486201081]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D" unique_id=1393052364]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.037719727, 0, -0.44139862)
-shape = SubResource("BoxShape3D_ppyta")
-
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=742353169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 7.6710415, 32.429337)
-size = Vector3(44.55667, 14.352539, 1.2779236)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 11.897421, 32.429337)
+use_collision = true
+size = Vector3(44.55667, 22.805298, 1.2779236)
 material = SubResource("StandardMaterial3D_6uqi0")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2" unique_id=485660580]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=1326933919]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -7.45578, 0)
-shape = SubResource("BoxShape3D_ppyta")
 
 [node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
 transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)
 script = ExtResource("3_i3aeo")
 
-[node name="теркель" parent="CharacterBody3D2" unique_id=587276972 instance=ExtResource("4_5wyu1")]
+[node name="теркель" parent="CharacterBody3D2" unique_id=185146538 instance=ExtResource("4_5wyu1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
 
-[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(587276972, 1407197822) index="0" unique_id=275385825]
+[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(185146538, 1407197822) index="0" unique_id=275385825]
 layers = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=2056438703]
@@ -71,4 +69,25 @@ shadow_normal_bias = 0.1
 spot_range = 50.535553
 spot_angle = 32.829597
 
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1706741501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.930382, 3.2717144, -0.5201874)
+use_collision = true
+size = Vector3(0.35302734, 5.5097656, 9.953644)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=81406519]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.128847, 3.2717144, -5.302342)
+use_collision = true
+size = Vector3(0.35302734, 5.5097656, 9.953644)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1148606842]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.128847, 3.2717144, 4.297916)
+use_collision = true
+size = Vector3(0.35302734, 5.5097656, 9.953644)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1494647168]
+transform = Transform3D(-0.9993385, -0.01817052, -0.031504598, -0.021544829, 0.993664, 0.11030701, 0.02930065, 0.11091286, -0.9933981, 0, 3.5222712, -8.058174)
+current = true
+
+[editable path="CharacterBody3D"]
+[editable path="CharacterBody3D/теркель"]
 [editable path="CharacterBody3D2/теркель"]
