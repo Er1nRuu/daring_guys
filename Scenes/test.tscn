@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnanfof4yv8nr"]
 
-[ext_resource type="Shader" uid="uid://c52r5xn8oj4d0" path="res://Scenes/PS1.gdshader" id="1_i3aeo"]
+[ext_resource type="Shader" uid="uid://bqf6iui26sr6h" path="res://Scenes/VHS1.gdshader" id="1_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://rqhi7fv3e1yf" path="res://Prefabs/Player.tscn" id="2_35xla"]
 [ext_resource type="Script" uid="uid://bwyd0dpamaa16" path="res://Scripts/Player/Components/CrouchComponent.gd" id="2_i3aeo"]
 [ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="3_5wyu1"]
@@ -9,10 +9,16 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oge5h"]
 shader = ExtResource("1_i3aeo")
-shader_parameter/pixel_count_x = 160
-shader_parameter/pixel_count_y = 120
-shader_parameter/color_depth = 32.0
-shader_parameter/enable_dithering = true
+shader_parameter/chromatic_aberration = 0.003
+shader_parameter/noise_amount = 0.08
+shader_parameter/scanline_intensity = 0.25
+shader_parameter/vignette_strength = 1.2
+shader_parameter/tracking_error = 0.0
+shader_parameter/tracking_speed = 2.0
+shader_parameter/dropout_chance = 0.02
+shader_parameter/horizontal_blur = 0.003
+shader_parameter/flicker_amount = 0.05
+shader_parameter/color_bleed = 0.002
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5wyu1"]
 
@@ -27,11 +33,7 @@ height = 2.4904785
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2065113063]
 
-[node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2609584, 0)
-
-[node name="ColorRect" type="ColorRect" parent="CharacterBody3D" unique_id=441472916]
-visible = false
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=441472916]
 material = SubResource("ShaderMaterial_oge5h")
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,6 +43,9 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
+[node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2609584, 0)
+
 [node name="JumpComponent" parent="CharacterBody3D/Components" parent_id_path=PackedInt32Array(1583780922, 1671732730) index="1" unique_id=1980509037]
 air_drag = 0.95
 
@@ -48,7 +53,7 @@ air_drag = 0.95
 script = ExtResource("2_i3aeo")
 camera_crouch_factor = 0.8
 
-[node name="теркель" parent="CharacterBody3D" index="2" unique_id=587276972]
+[node name="теркель" parent="CharacterBody3D" index="1" unique_id=587276972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="FPV_Camera" parent="CharacterBody3D/CameraPivot" parent_id_path=PackedInt32Array(1583780922, 484339229) index="0" unique_id=544744395]
@@ -66,7 +71,7 @@ size = Vector3(44.55667, 1, 44.464294)
 material = SubResource("StandardMaterial3D_8uh7m")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=742353169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 11.897421, 32.429337)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.2108612, 11.897421, 32.429337)
 material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(44.55667, 22.805298, 1.2779236)

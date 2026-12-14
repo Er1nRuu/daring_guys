@@ -124,6 +124,7 @@ func toggle_pause() -> void:
 func _on_quit_to_menu() -> void:
 	get_tree().paused = false
 	is_paused = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) # <-- ДОБАВИТЬ ЭТУ СТРОКУ
 	if has_node("PauseMenuInstance"):
 		get_node("PauseMenuInstance").queue_free()
 	get_tree().change_scene_to_file("res://UI/Menu.tscn")
