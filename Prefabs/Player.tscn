@@ -1,22 +1,43 @@
 [gd_scene format=3 uid="uid://rqhi7fv3e1yf"]
 
-[ext_resource type="Script" uid="uid://c6ck8mfk04tck" path="res://Scripts/movement.gd" id="1_rcsgg"]
+[ext_resource type="Script" uid="uid://cn2l31wb0u723" path="res://Scripts/Player/Player.gd" id="1_lhekp"]
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="2_q6khf"]
-[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/DebugOverlay.gd" id="3_kk4ps"]
+[ext_resource type="Script" uid="uid://5o5w8lu5v0ng" path="res://Scripts/Player/Components/MovementComponent.gd" id="2_t8lmw"]
+[ext_resource type="Script" uid="uid://ccoe86kh8gn5w" path="res://Scripts/Player/Components/JumpComponent.gd" id="3_k2qb3"]
+[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/Utils/DebugOverlay.gd" id="3_kk4ps"]
 [ext_resource type="AudioStream" uid="uid://dtevfl36rhgc0" path="res://Assets/trakDance.wav" id="4_3c56n"]
+[ext_resource type="Script" uid="uid://b04v4gac1er0" path="res://Scripts/Player/Components/CameraComponent.gd" id="4_wuv02"]
+[ext_resource type="Script" uid="uid://de6af1xm2vu0c" path="res://Scripts/Player/Components/DanceOrbitComponent.gd" id="5_8afax"]
+[ext_resource type="Script" uid="uid://o63fqfhqxcln" path="res://Scripts/Player/Components/AnimationComponent.gd" id="6_t7w7j"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
 radius = 0.5292969
 height = 2.430725
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1583780922]
-script = ExtResource("1_rcsgg")
-gravity = 12.0
+script = ExtResource("1_lhekp")
+
+[node name="Components" type="Node" parent="." unique_id=1671732730]
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=1482215601]
+script = ExtResource("2_t8lmw")
+
+[node name="JumpComponent" type="Node" parent="Components" unique_id=1980509037]
+script = ExtResource("3_k2qb3")
+
+[node name="CameraComponent" type="Node" parent="Components" unique_id=1537008803]
+script = ExtResource("4_wuv02")
+
+[node name="DanceOrbitComponent" type="Node" parent="Components" unique_id=1466611117]
+script = ExtResource("5_8afax")
+
+[node name="AnimationComponent" type="Node" parent="Components" unique_id=896251169]
+script = ExtResource("6_t7w7j")
 
 [node name="теркель" parent="." unique_id=587276972 instance=ExtResource("2_q6khf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
 
-[node name="GeneralSkeleton" parent="теркель/Armature" parent_id_path=PackedInt32Array(587276972, 1097965184) index="0" unique_id=1407197822]
+[node name="GeneralSkeleton" parent="теркель/Armature" parent_id_path=PackedInt32Array(587276972, 106090126) index="0" unique_id=390657142]
 bones/0/position = Vector3(-0.0009409527, 0.76523197, 0.0014953002)
 bones/0/rotation = Quaternion(0.017044485, 0.016739398, 0.0069317212, 0.9996906)
 bones/1/rotation = Quaternion(0.08796095, 0.2375693, 0.9671564, -0.020787297)
@@ -47,7 +68,7 @@ bones/29/rotation = Quaternion(0.17951976, 0.01604426, -0.038425684, 0.9828727)
 bones/30/rotation = Quaternion(0.20563066, -7.450579e-08, 0.016751166, 0.9784863)
 bones/31/rotation = Quaternion(0.09132055, -1.4901159e-08, 0.0074388674, 0.99579376)
 
-[node name="Куб" parent="теркель/Armature/GeneralSkeleton" index="0" unique_id=275385825]
+[node name="Куб" parent="теркель/Armature/GeneralSkeleton" index="0" unique_id=575297237]
 layers = 7
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=484339229]
@@ -61,7 +82,7 @@ near = 0.001
 script = ExtResource("3_kk4ps")
 
 [node name="Death_Camera" type="Camera3D" parent="CameraPivot" unique_id=283433161]
-transform = Transform3D(-1, 7.1054274e-15, -8.7422784e-08, -3.4996177e-08, 0.9163799, 0.4003096, 8.0112486e-08, 0.4003096, -0.9163799, 0.21746184, 2.318894, -2.761951)
+transform = Transform3D(-1, 7.1054274e-15, -8.7422784e-08, -4.2352184e-08, 0.87481755, 0.4844525, 7.6479e-08, 0.4844525, -0.87481755, 0.21746184, 3.464751, -2.761951)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/Death_Camera" unique_id=1512713331]
 script = ExtResource("3_kk4ps")

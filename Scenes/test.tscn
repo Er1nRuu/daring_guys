@@ -1,15 +1,23 @@
 [gd_scene format=3 uid="uid://dnanfof4yv8nr"]
 
-[ext_resource type="Texture2D" uid="uid://dvhbhtoiwqrgo" path="res://Assets/testTexture.png" id="1_ys1qc"]
+[ext_resource type="Shader" uid="uid://c52r5xn8oj4d0" path="res://Scenes/PS1.gdshader" id="1_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://rqhi7fv3e1yf" path="res://Prefabs/Player.tscn" id="2_35xla"]
+[ext_resource type="Script" uid="uid://bwyd0dpamaa16" path="res://Scripts/Player/Components/CrouchComponent.gd" id="2_i3aeo"]
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="3_5wyu1"]
 [ext_resource type="Script" uid="uid://duqsfww4l0ntw" path="res://Scripts/test_anim.gd" id="3_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
-albedo_texture = ExtResource("1_ys1qc")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oge5h"]
+shader = ExtResource("1_i3aeo")
+shader_parameter/pixel_count_x = 160
+shader_parameter/pixel_count_y = 120
+shader_parameter/color_depth = 32.0
+shader_parameter/enable_dithering = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uqi0"]
-albedo_texture = ExtResource("1_ys1qc")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5wyu1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
+albedo_texture = SubResource("CompressedTexture2D_5wyu1")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
 radius = 0.31347656
@@ -17,15 +25,34 @@ height = 2.4904785
 
 [node name="Node3D" type="Node3D" unique_id=1951874026]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2065113063]
+
 [node name="CharacterBody3D" parent="." unique_id=1583780922 instance=ExtResource("2_35xla")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2609584, 0)
-gravity = 12
-orbit_min_height = 0.0
-dance_orbit_radius = 4.0
-orbit_look_at_height = 0.0
 
-[node name="теркель" parent="CharacterBody3D" index="0" unique_id=587276972]
+[node name="ColorRect" type="ColorRect" parent="CharacterBody3D" unique_id=441472916]
+visible = false
+material = SubResource("ShaderMaterial_oge5h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="JumpComponent" parent="CharacterBody3D/Components" parent_id_path=PackedInt32Array(1583780922, 1671732730) index="1" unique_id=1980509037]
+air_drag = 0.95
+
+[node name="CrouchComponent" type="Node" parent="CharacterBody3D/Components" parent_id_path=PackedInt32Array(1583780922, 1671732730) index="5" unique_id=1561485349]
+script = ExtResource("2_i3aeo")
+camera_crouch_factor = 0.8
+
+[node name="теркель" parent="CharacterBody3D" index="2" unique_id=587276972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="FPV_Camera" parent="CharacterBody3D/CameraPivot" parent_id_path=PackedInt32Array(1583780922, 484339229) index="0" unique_id=544744395]
+transform = Transform3D(-1, 0, -1.5099582e-07, 0, 1, 0, 1.5099582e-07, 0, -1, 0.014, 3.2024703, 0.226)
 
 [node name="Dance_Camera" parent="CharacterBody3D/CameraPivot/DanceSpring" parent_id_path=PackedInt32Array(1583780922, 869761231) index="0" unique_id=1904816301]
 fov = 70.0
@@ -33,15 +60,17 @@ near = 1.81
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1785617809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 0, 10.836151)
+material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(44.55667, 1, 44.464294)
 material = SubResource("StandardMaterial3D_8uh7m")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=742353169]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2108612, 11.897421, 32.429337)
+material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(44.55667, 22.805298, 1.2779236)
-material = SubResource("StandardMaterial3D_6uqi0")
+material = ExtResource("3_5wyu1")
 
 [node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
 transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)
@@ -50,7 +79,7 @@ script = ExtResource("3_i3aeo")
 [node name="теркель" parent="CharacterBody3D2" unique_id=185146538 instance=ExtResource("4_5wyu1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
 
-[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(185146538, 1407197822) index="0" unique_id=275385825]
+[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(185146538, 390657142) index="0" unique_id=575297237]
 layers = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=2056438703]
@@ -71,16 +100,19 @@ spot_angle = 32.829597
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1706741501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.930382, 3.2717144, -0.5201874)
+material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(0.35302734, 5.5097656, 9.953644)
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=81406519]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.128847, 3.2717144, -5.302342)
+material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(0.35302734, 5.5097656, 9.953644)
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1148606842]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.128847, 3.2717144, 4.297916)
+material_override = ExtResource("3_5wyu1")
 use_collision = true
 size = Vector3(0.35302734, 5.5097656, 9.953644)
 

@@ -2,10 +2,21 @@
 
 [ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://Scripts/Generation/MonsterSpawner.gd" id="1_mrenk"]
 [ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/Generation/BunkerGenerator.gd" id="2_gn7lm"]
-[ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/CameraFree.gd" id="3_sfld6"]
-[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/DebugOverlay.gd" id="4_dksnh"]
+[ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/Camera/CameraFree.gd" id="3_mrenk"]
+[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/Utils/DebugOverlay.gd" id="4_mrenk"]
 
 [node name="LocationTest_tscn" type="Node3D" unique_id=102885458]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1118045914]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=307143583]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
 
 [node name="MonsterSpawner" type="Node3D" parent="." unique_id=148211236]
 script = ExtResource("1_mrenk")
@@ -24,7 +35,7 @@ monster_spawner_path = NodePath("../MonsterSpawner")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1202357659]
 fov = 91.7
 size = 100.0
-script = ExtResource("3_sfld6")
+script = ExtResource("3_mrenk")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera3D" unique_id=1784437548]
-script = ExtResource("4_dksnh")
+script = ExtResource("4_mrenk")
