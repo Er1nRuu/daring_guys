@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://de6af1xm2vu0c" path="res://Scripts/Player/Components/DanceOrbitComponent.gd" id="5_8afax"]
 [ext_resource type="Script" uid="uid://o63fqfhqxcln" path="res://Scripts/Player/Components/AnimationComponent.gd" id="6_t7w7j"]
 [ext_resource type="Script" uid="uid://bwyd0dpamaa16" path="res://Scripts/Player/Components/CrouchComponent.gd" id="7_t8lmw"]
-[ext_resource type="Shader" uid="uid://4np6mo1yfutr" path="res://Scenes/VHS.gdshader" id="11_k2qb3"]
+[ext_resource type="Shader" uid="uid://4np6mo1yfutr" path="res://Shaders/VHS.gdshader" id="11_k2qb3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
 radius = 0.34716797
@@ -118,7 +118,6 @@ margin = 0.2
 [node name="Dance_Camera" type="Camera3D" parent="CameraPivot/DanceSpring" unique_id=1904816301]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -2)
 current = true
-fov = 45.0
 near = 0.001
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CameraPivot/DanceSpring/Dance_Camera" unique_id=966687518]
@@ -130,12 +129,13 @@ shape = SubResource("CapsuleShape3D_ykrsh")
 
 [node name="DanceMusic" type="AudioStreamPlayer3D" parent="." unique_id=1749966933]
 stream = ExtResource("4_3c56n")
-volume_db = 5.0
+volume_db = 1.0
 pitch_scale = 1.1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=961502973]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1614039389]
+visible = false
 material = SubResource("ShaderMaterial_wuv02")
 anchors_preset = 15
 anchor_right = 1.0

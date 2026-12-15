@@ -97,6 +97,10 @@ current = true
 
 [node name="TestLootSpawner" type="Node3D" parent="." unique_id=509031783]
 script = ExtResource("7_2cgwh")
+loot_count = 40
+portable_container_count = 5
+stationary_container_count = 0
+spawn_radius = 15.0
 
 [node name="PlayerInventory" type="Node" parent="." unique_id=1765791754]
 script = ExtResource("8_iaow0")

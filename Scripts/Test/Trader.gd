@@ -6,10 +6,26 @@ var _panel: PanelContainer
 var _label: RichTextLabel
 var _visible_state: bool = false
 
+
 func _ready() -> void:
 	add_to_group("trader")
 	_ensure_visuals()
+	_ensure_crate()
 	_build_ui()
+
+
+func _ensure_crate() -> void:
+	if get_node_or_null("DepositCrate") != null:
+		return
+	var crate := LootContainer.new()
+	crate.name = "DepositCrate"
+	crate.container_name = "Ящик продажи"
+	crate.is_portable = false
+	crate.capacity_weight = 500.0
+	crate.max_items = 128
+	add_child(crate)
+	crate.position = Vector3(2.8, 0.0, 0.0)
+
 
 func _ensure_visuals() -> void:
 	if get_node_or_null("Mesh") == null:
@@ -42,37 +58,58 @@ func _ensure_visuals() -> void:
 		label.text = "Торговец\n[E] сдать рюкзак"
 		add_child(label)
 
+
 func _build_ui() -> void:
 	_ui = CanvasLayer.new()
+	_ui.layer = 40
 	_ui.visible = false
 	add_child(_ui)
 
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_ui.add_child(root)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(center)
+
 	_panel = PanelContainer.new()
-	_panel.set_anchors_preset(Control.PRESET_CENTER)
-	_panel.position = Vector2(360, 160)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.05, 0.05, 0.05, 0.92)
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_left = 8
-	style.corner_radius_bottom_right = 8
-	style.content_margin_left = 24
-	style.content_margin_right = 24
-	style.content_margin_top = 20
-	style.content_margin_bottom = 20
+	style.bg_color = Color(0.05, 0.05, 0.05, 0.95)
+	style.corner_radius_top_left = 10
+	style.corner_radius_top_right = 10
+	style.corner_radius_bottom_left = 10
+	style.corner_radius_bottom_right = 10
+	style.border_color = Color(1.0, 0.85, 0.3, 0.5)
+	style.border_width_left = 1
+	style.border_width_right = 1
+	style.border_width_top = 1
+	style.border_width_bottom = 1
+	style.content_margin_left = 28
+	style.content_margin_right = 28
+	style.content_margin_top = 24
+	style.content_margin_bottom = 24
 	_panel.add_theme_stylebox_override("panel", style)
-	_ui.add_child(_panel)
+	center.add_child(_panel)
 
 	_label = RichTextLabel.new()
 	_label.bbcode_enabled = true
 	_label.fit_content = true
-	_label.custom_minimum_size = Vector2(520, 0)
+	_label.scroll_active = false
+	_label.custom_minimum_size = Vector2(560, 0)
 	_label.add_theme_font_size_override("normal_font_size", 20)
 	_label.add_theme_color_override("default_color", Color(0.95, 0.95, 0.95))
 	_panel.add_child(_label)
 
+
 func is_ui_open() -> bool:
 	return _visible_state
+
 
 func sell(container: LootContainer) -> void:
 	if container == null or not is_instance_valid(container):
@@ -96,6 +133,7 @@ func sell(container: LootContainer) -> void:
 
 	_show_result(agg, total_sum, count_items)
 
+
 func _show_result(agg: Dictionary, total_sum: int, count_items: int) -> void:
 	if count_items == 0:
 		_label.text = "[center]Торговец смотрит на пустой рюкзак...[/center]\n\n[center][color=#aaaaaa][E / Esc] закрыть[/color][/center]"
@@ -110,6 +148,7 @@ func _show_result(agg: Dictionary, total_sum: int, count_items: int) -> void:
 
 	_ui.visible = true
 	_visible_state = true
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _visible_state:
