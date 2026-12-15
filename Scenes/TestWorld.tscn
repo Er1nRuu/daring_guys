@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://btp4eqrlltx4y"]
+
+[ext_resource type="Script" uid="uid://bry51ldtvob22" path="res://Scripts/Generation/WorldGenerator.gd" id="1_rdsav"]
+[ext_resource type="Script" uid="uid://caqyr4pgvwbxf" path="res://Scripts/Generation/ForestGenerator.gd" id="3_rdsav"]
+[ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/Generation/BunkerGenerator.gd" id="4_d5oxj"]
+[ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://Scripts/Generation/MonsterSpawner.gd" id="4_g0pj6"]
+[ext_resource type="PackedScene" uid="uid://c1qj2sayggqvs" path="res://Prefabs/Tree.tscn" id="5_4e6cy"]
+[ext_resource type="PackedScene" uid="uid://b0kq3r3meud8w" path="res://Prefabs/entrance_4x4.tscn" id="5_d5oxj"]
+[ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/Camera/CameraFree.gd" id="6_7oy3y"]
+[ext_resource type="PackedScene" uid="uid://cy02breyymh4y" path="res://Prefabs/room_4x4.tscn" id="6_hlj8m"]
+[ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/Utils/DebugOverlay.gd" id="7_4e6cy"]
+[ext_resource type="PackedScene" uid="uid://kn0p13yfyox3" path="res://Prefabs/corridor_dead_end.tscn" id="7_bnm2d"]
+[ext_resource type="PackedScene" uid="uid://bx5qq14nlq6xa" path="res://Prefabs/corridor_straight.tscn" id="8_1dj0o"]
+[ext_resource type="PackedScene" uid="uid://cmrn5qkh7uk2n" path="res://Prefabs/corridor_turn.tscn" id="9_5f2ua"]
+[ext_resource type="PackedScene" uid="uid://8pr707h6dgjm" path="res://Prefabs/corridor_t.tscn" id="10_p5ob5"]
+[ext_resource type="PackedScene" uid="uid://d11fmfugiiwuk" path="res://Prefabs/corridor_cross.tscn" id="11_wcdqp"]
+
+[node name="TestWorld" type="Node3D" unique_id=1679078221 node_paths=PackedStringArray("forest_gen", "bunker_root", "spawner")]
+script = ExtResource("1_rdsav")
+forest_gen = NodePath("ForestGenerator")
+bunker_root = NodePath("BunkerRoot")
+spawner = NodePath("MonsterSpawner")
+underground_depth = 4.0
+floor_tile_height = 8.0
+
+[node name="UndergroundStart2" type="Node3D" parent="." unique_id=1885921647]
+
+[node name="ForestGenerator" type="Node3D" parent="." unique_id=1726604661]
+script = ExtResource("3_rdsav")
+tree_scene = ExtResource("5_4e6cy")
+terrain_height = 10.0
+
+[node name="BunkerRoot" type="Node3D" parent="." unique_id=2107749677]
+script = ExtResource("4_d5oxj")
+prefab_entrance = ExtResource("5_d5oxj")
+prefab_room = ExtResource("6_hlj8m")
+prefab_corridor_dead_end = ExtResource("7_bnm2d")
+prefab_corridor_straight = ExtResource("8_1dj0o")
+prefab_corridor_turn = ExtResource("9_5f2ua")
+prefab_corridor_t = ExtResource("10_p5ob5")
+prefab_corridor_cross = ExtResource("11_wcdqp")
+
+[node name="MonsterSpawner" type="Node3D" parent="." unique_id=243910171]
+script = ExtResource("4_g0pj6")
+
+[node name="PlayerSpawn" type="Node3D" parent="." unique_id=1867640297]
+
+[node name="DebugOverlay" type="Node3D" parent="." unique_id=409815335]
+
+[node name="Camera3D" type="Node3D" parent="." unique_id=1610676657]
+
+[node name="Camera3D2" type="Camera3D" parent="." unique_id=1954293256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9406676, 4.052407, 11.5935955)
+fov = 91.7
+size = 100.0
+script = ExtResource("6_7oy3y")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D2" unique_id=809140022]
+script = ExtResource("7_4e6cy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=261240730]
+transform = Transform3D(0.8660254, -2.1855694e-08, 0.5, -0.5, -3.7855173e-08, 0.8660254, 0, -1, -4.371139e-08, 0, 32.47415, 0)

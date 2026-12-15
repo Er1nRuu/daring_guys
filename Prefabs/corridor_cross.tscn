@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://d11fmfugiiwuk"]
+
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="1_br557"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uf7oi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qx1m8"]
+
+[node name="CorridorCross" type="Node3D" unique_id=1708981689]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=582897919]
+transform = Transform3D(4, 0, 0, 0, 0.1, 0, 0, 0, 4, 0, 0, 0)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_uf7oi")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=310817533]
+transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 2, 0, 2.2649371e-07, 0, -0.1, 1.35, 1, 2)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1250468170]
+transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 2, 0, 2.2649371e-07, 0, -0.1, -1.35, 1, 2)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1279750463]
+transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 2, 0, 2.2649371e-07, 0, -0.1, 1.35, 1, -2)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1561952482]
+transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 2, 0, 2.2649371e-07, 0, -0.1, -1.35, 1, -2)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1317328519]
+transform = Transform3D(-6.556708e-08, 0, -0.1, 0, 2, 0, 1.5, 0, -4.371139e-09, 2, 1, 1.35)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=66745257]
+transform = Transform3D(-6.556708e-08, 0, 0.1, 0, 2, 0, -1.5, 0, -4.371139e-09, -2, 1, 1.35)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=464455596]
+transform = Transform3D(-6.556708e-08, 0, -0.1, 0, 2, 0, 1.5, 0, -4.371139e-09, 2, 1, -1.35)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="." unique_id=1144840506]
+transform = Transform3D(-6.556708e-08, 0, 0.1, 0, 2, 0, -1.5, 0, -4.371139e-09, -2, 1, -1.36)
+material_override = ExtResource("1_br557")
+mesh = SubResource("BoxMesh_qx1m8")

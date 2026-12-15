@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bx5qq14nlq6xa"]
+
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="1_vnthh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6xews"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnthh"]
+
+[node name="CorridorStraight" type="Node3D" unique_id=1872883151]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=870922493]
+transform = Transform3D(-1.7484555e-07, 0, -4, 0, 0.1, 0, 4, 0, -1.7484555e-07, 0, 0, 0)
+material_override = ExtResource("1_vnthh")
+mesh = SubResource("BoxMesh_6xews")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1558701362]
+transform = Transform3D(-1.7484555e-07, 0, 0.1, 0, 2, 0, -4, 0, -4.3711386e-09, -2, 1, -8.742278e-08)
+material_override = ExtResource("1_vnthh")
+mesh = SubResource("BoxMesh_vnthh")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1899313293]
+transform = Transform3D(-1.7484555e-07, 0, -0.1, 0, 2, 0, 4, 0, -4.371139e-09, 2, 1, 8.742278e-08)
+material_override = ExtResource("1_vnthh")
+mesh = SubResource("BoxMesh_vnthh")

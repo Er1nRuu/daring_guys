@@ -5,7 +5,8 @@
 # Временные файлы
 *.tmp
 *.log
-
+*.uid
+*.zip
 # ОС
 .DS_Store
 Thumbs.db

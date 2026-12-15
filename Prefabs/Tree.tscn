@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c1qj2sayggqvs"]
+
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="1_3705m"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t4axb"]
+top_radius = 0.19628906
+bottom_radius = 0.19628906
+height = 0.9902344
+
+[sub_resource type="PrismMesh" id="PrismMesh_3705m"]
+lightmap_size_hint = Vector2i(14, 21)
+
+[node name="Tree" type="Node3D" unique_id=368657005]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1182939165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49551058, 0)
+material_override = ExtResource("1_3705m")
+mesh = SubResource("CylinderMesh_t4axb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1508223016]
+transform = Transform3D(1, 0, 0, 0, 3.41564, 0, 0, 0, 1, 0, 2.1917465, 0)
+material_override = ExtResource("1_3705m")
+mesh = SubResource("PrismMesh_3705m")

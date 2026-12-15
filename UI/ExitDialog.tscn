@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1p4i6f0cjywa"]
 
-[ext_resource type="Script" uid="uid://bx12d47ktbrs6" path="res://Scripts/ExitDialog.gd" id="1_ikf0f"]
+[ext_resource type="Script" uid="uid://bx12d47ktbrs6" path="res://Scripts/UI/ExitDialog.gd" id="1_ikf0f"]
 
 [node name="ExitDialog" type="Control" unique_id=430454266]
 layout_mode = 3
