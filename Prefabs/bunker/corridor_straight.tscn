@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bx5qq14nlq6xa"]
+
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="1_vnthh"]
+
+[node name="CorridorStraight" type="Node3D" unique_id=1872883151]
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="." unique_id=1099881106]
+transform = Transform3D(-1.7484555e-07, 0, -4, 0, 0.1, 0, 4, 0, -1.7484555e-07, 0, 0, 0)
+material_override = ExtResource("1_vnthh")
+use_collision = true
+
+[node name="MeshInstance3D2" type="CSGBox3D" parent="." unique_id=1680437048]
+transform = Transform3D(-1.7484555e-07, 0, 0.1, 0, 3, 0, -4, 0, -4.3711386e-09, -2, 1.5, -8.742278e-08)
+material_override = ExtResource("1_vnthh")
+use_collision = true
+
+[node name="MeshInstance3D3" type="CSGBox3D" parent="." unique_id=1818854245]
+transform = Transform3D(-1.7484555e-07, 0, -0.1, 0, 3, 0, 4, 0, -4.371139e-09, 2, 1.5, 8.742278e-08)
+material_override = ExtResource("1_vnthh")
+use_collision = true

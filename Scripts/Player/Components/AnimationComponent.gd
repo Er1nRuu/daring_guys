@@ -9,8 +9,8 @@ var anim_death := "mixamo_com_012"
 
 var current_animation := ""
 var anim_player: AnimationPlayer = null
-
 var _player: CharacterBody3D
+
 
 func _ready() -> void:
 	_player = get_parent().get_parent() as CharacterBody3D
@@ -19,29 +19,31 @@ func _ready() -> void:
 	if _player == null:
 		push_error("AnimationComponent: игрок не найден")
 		return
+
 	anim_player = _player.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if anim_player == null:
 		push_error("AnimationComponent: AnimationPlayer не найден")
 		return
+
 	setup_animation_loops()
-	if anim_idle != "":
+	if anim_idle != "" and anim_player.has_animation(anim_idle):
 		anim_player.play(anim_idle)
 		current_animation = anim_idle
+
 
 func setup_animation_loops() -> void:
 	if not anim_player:
 		return
-	var loop_animations = [anim_idle, anim_walk, anim_run, anim_dance]
-	for anim_name in loop_animations:
+	for anim_name in [anim_idle, anim_walk, anim_run, anim_dance]:
 		if anim_name != "" and anim_player.has_animation(anim_name):
-			var anim = anim_player.get_animation(anim_name)
-			anim.loop = true
+			anim_player.get_animation(anim_name).loop = true
+
 
 func update(velocity: Vector3, is_dancing: bool, is_dead: bool) -> void:
 	if not anim_player:
 		return
-	var cur_speed: float = velocity.length()
-	var is_running: bool = Input.is_action_pressed("run")
+	var cur_speed := velocity.length()
+	var is_running := Input.is_action_pressed("run")
 	var target_anim := ""
 	if is_dead:
 		target_anim = anim_death
@@ -56,6 +58,7 @@ func update(velocity: Vector3, is_dancing: bool, is_dead: bool) -> void:
 	if target_anim != "" and target_anim != current_animation:
 		anim_player.play(target_anim)
 		current_animation = target_anim
+
 
 func play_animation(anim_name: String) -> void:
 	if not anim_player:
