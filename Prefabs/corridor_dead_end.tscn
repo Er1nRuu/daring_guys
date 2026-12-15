@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://kn0p13yfyox3"]
+
+[ext_resource type="Material" uid="uid://bs8gkdjxjrvbp" path="res://Assets/DevMaterial.tres" id="1_ha0oc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0qwn5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2w4f"]
+
+[node name="CorridorDeadEnd" type="Node3D" unique_id=1351933347]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1033374796]
+transform = Transform3D(-1.7484555e-07, 0, 4, 0, 0.1, 0, -4, 0, -1.7484555e-07, 0, 0, 0)
+material_override = ExtResource("1_ha0oc")
+mesh = SubResource("BoxMesh_0qwn5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1813030697]
+transform = Transform3D(5.2453663e-07, 0, -0.1, 0, 2, 0, 4, 0, 1.3113416e-08, -2, 1, 0)
+material_override = ExtResource("1_ha0oc")
+mesh = SubResource("BoxMesh_u2w4f")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1655797438]
+transform = Transform3D(-4, 0, -8.742278e-09, 0, 2, 0, 3.496911e-07, 0, -0.1, 0, 1, 2)
+material_override = ExtResource("1_ha0oc")
+mesh = SubResource("BoxMesh_u2w4f")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2114686407]
+transform = Transform3D(-1.7484555e-07, 0, 0.1, 0, 2, 0, -4, 0, -4.371139e-09, 2, 1, 0)
+material_override = ExtResource("1_ha0oc")
+mesh = SubResource("BoxMesh_u2w4f")
