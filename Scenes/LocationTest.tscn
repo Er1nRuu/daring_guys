@@ -27,7 +27,8 @@ script = ExtResource("1_mrenk")
 
 [node name="Generator" type="Node3D" parent="." unique_id=305996833]
 script = ExtResource("2_gn7lm")
-current_day = 10
+max_loot_per_room = 6
+grid_size = Vector2i(100, 100)
 prefab_entrance = ExtResource("5_4yrlf")
 prefab_room = ExtResource("6_i7wk7")
 prefab_corridor_dead_end = ExtResource("7_x7epo")
