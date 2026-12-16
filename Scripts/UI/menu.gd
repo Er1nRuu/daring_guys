@@ -49,4 +49,4 @@ func _on_exit_cancelled(dialog: Node) -> void:
 
 func _on_test_pressed() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().change_scene_to_file("res://Scenes/test.tscn")
+	get_tree().change_scene_to_file("res://Scenes/TestWorld.tscn")

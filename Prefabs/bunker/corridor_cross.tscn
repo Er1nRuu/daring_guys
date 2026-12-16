@@ -9,6 +9,11 @@ transform = Transform3D(4, 0, 0, 0, 0.1, 0, 0, 0, 4, 0, 0, 0)
 material_override = ExtResource("1_br557")
 use_collision = true
 
+[node name="MeshInstance3D10" type="CSGBox3D" parent="." unique_id=1025817387]
+transform = Transform3D(4, 0, 0, 0, 0.1, 0, 0, 0, 4, 0, 3, 0)
+material_override = ExtResource("1_br557")
+use_collision = true
+
 [node name="MeshInstance3D2" type="CSGBox3D" parent="." unique_id=1570280297]
 transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 3, 0, 2.2649371e-07, 0, -0.1, 1.35, 1.5, 2)
 material_override = ExtResource("1_br557")

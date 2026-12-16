@@ -65,20 +65,6 @@ use_collision = true
 size = Vector3(44.55667, 22.805298, 1.2779236)
 material = ExtResource("3_5wyu1")
 
-[node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
-transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)
-script = ExtResource("3_i3aeo")
-
-[node name="теркель" parent="CharacterBody3D2" unique_id=185146538 instance=ExtResource("4_5wyu1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
-
-[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(185146538, 390657142) index="0" unique_id=575297237]
-layers = 7
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=2056438703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7862619, 0, 0.074863434)
-shape = SubResource("CapsuleShape3D_ykrsh")
-
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1259586614]
 transform = Transform3D(1, 0, 0, 0, -0.7708885, 0.6369701, 0, -0.6369701, -0.7708885, -4.754883, 18.325193, 1.1960917)
 light_energy = 50.0
@@ -107,6 +93,20 @@ script = ExtResource("8_iaow0")
 
 [node name="TestHUD" type="CanvasLayer" parent="." unique_id=280841124]
 script = ExtResource("9_qpfo2")
+
+[node name="CharacterBody3D2" type="CharacterBody3D" parent="." unique_id=272659480]
+transform = Transform3D(-0.99912286, 0, -0.041874647, 0, 1, 0, 0.041874647, 0, -0.99912286, 1.3773221, 1.7464511, 27.064514)
+script = ExtResource("3_i3aeo")
+
+[node name="теркель" parent="CharacterBody3D2" unique_id=185146538 instance=ExtResource("4_5wyu1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2671919, 0)
+
+[node name="Куб" parent="CharacterBody3D2/теркель/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(185146538, 390657142) index="0" unique_id=575297237]
+layers = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D2" unique_id=2056438703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7862619, 0, 0.074863434)
+shape = SubResource("CapsuleShape3D_ykrsh")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=2056719318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.2669, 0, 0)

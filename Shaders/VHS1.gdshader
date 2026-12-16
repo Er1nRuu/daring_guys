@@ -1,79 +1,66 @@
 shader_type canvas_item;
 
+// --- Сэмплер экрана ---
+// filter_linear нужен для хроматической аберрации/VHS,
+// а чёткость пикселей обеспечивается квантованием UV ниже.
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
 
-// === Основные эффекты ===
-uniform float chromatic_aberration = 0.004;   // Цветовое расслоение (RGB сдвиг)
-uniform float noise_amount = 0.12;            // Интенсивность шума
-uniform float scanline_intensity = 0.15;      // Горизонтальные полосы (сканлайны)
-uniform float vignette_strength = 0.8;        // Затемнение краёв
+// =========================================================
+// PS1 / ПИКСЕЛИЗАЦИЯ
+// =========================================================
+uniform int pixel_count_x = 160;
+uniform int pixel_count_y = 120;
+uniform float color_depth : hint_range(2.0, 256.0) = 32.0;
+uniform bool enable_dithering = true;
 
-// === VHS-специфичные ===
-uniform float tracking_error = 0.0;           // Сила "срыва" синхронизации (0-1)
-uniform float tracking_speed = 2.0;           // Скорость прокрутки полос
-uniform float dropout_chance = 0.02;          // Вероятность "выпадения" строки (0-0.1)
-uniform float horizontal_blur = 0.003;        // Размытие по горизонтали (характерно для VHS)
-uniform float flicker_amount = 0.05;          // Мерцание яркости
-uniform float color_bleed = 0.002;            // "Растекание" цветов
+// =========================================================
+// VHS / CRT
+// =========================================================
+uniform float chromatic_aberration : hint_range(0.0, 0.02) = 0.003;
+uniform float scanline_intensity : hint_range(0.0, 1.0) = 0.25;
+uniform float scanline_frequency : hint_range(100.0, 2000.0) = 800.0;
+uniform float vignette_strength : hint_range(0.0, 3.0) = 1.2;
+uniform vec4 tint_color : source_color = vec4(0.85, 1.0, 0.85, 1.0);
+uniform float noise_amount : hint_range(0.0, 0.5) = 0.08;
 
 void fragment() {
-	vec2 uv = SCREEN_UV;
-	
-	// === 1. Tracking error (горизонтальные полосы прокрутки) ===
-	// Создаём несколько полос, которые движутся по экрану
-	float tracking_pos = mod(TIME * tracking_speed, 1.0);
-	float tracking_line = abs(uv.y - tracking_pos);
-	float tracking_line2 = abs(uv.y - (tracking_pos - 0.5));
-	
-	// Смещение пикселей в зоне полосы
-	float tracking_offset = 0.0;
-	if (tracking_line < 0.05 || tracking_line2 < 0.05) {
-		tracking_offset = sin(uv.y * 50.0 + TIME * 10.0) * tracking_error * 0.02;
-	}
-	
-	// === 2. Dropout (выпадение строк) ===
-	float dropout = 0.0;
-	float line_noise = fract(sin(floor(uv.y * 200.0) * 12.9898) * 43758.5453);
-	if (line_noise < dropout_chance) {
-		dropout = (fract(sin(TIME * 100.0 + uv.y * 100.0) * 12.9898) * 43758.5453) * 0.5;
-	}
-	
-	// === 3. Основное смещение UV ===
-	vec2 distorted_uv = uv;
-	distorted_uv.x += tracking_offset;
-	distorted_uv.x += dropout;
-	
-	// === 4. Цветовое расслоение (хроматическая аберрация) ===
-	float r = texture(screen_texture, distorted_uv + vec2(chromatic_aberration, 0.0)).r;
-	float g = texture(screen_texture, distorted_uv).g;
-	float b = texture(screen_texture, distorted_uv - vec2(chromatic_aberration, 0.0)).b;
+	// 1. Квантование экранных координат под PS1-сетку
+	vec2 pixels = vec2(float(pixel_count_x), float(pixel_count_y));
+	vec2 snapped = floor(SCREEN_UV * pixels) / pixels;
+
+	// 2. Хроматическая аберрация на квантованных UV
+	//    (R и B сдвигаются влево/вправо относительно G)
+	float r = textureLod(screen_texture, snapped + vec2(chromatic_aberration, 0.0), 0.0).r;
+	float g = textureLod(screen_texture, snapped, 0.0).g;
+	float b = textureLod(screen_texture, snapped - vec2(chromatic_aberration, 0.0), 0.0).b;
 	vec3 color = vec3(r, g, b);
-	
-	// === 5. Горизонтальное размытие (color bleed) ===
-	float bleed_r = texture(screen_texture, distorted_uv + vec2(color_bleed, 0.0)).r;
-	float bleed_b = texture(screen_texture, distorted_uv - vec2(color_bleed, 0.0)).b;
-	color.r = mix(color.r, bleed_r, 0.3);
-	color.b = mix(color.b, bleed_b, 0.3);
-	
-	// === 6. Шум (зерно) ===
-	float noise = fract(sin(dot(uv * 100.0 + TIME * 10.0, vec2(12.9898, 78.233))) * 43758.5453);
-	color += (noise - 0.5) * noise_amount;
-	
-	// === 7. Сканлайны (горизонтальные полосы) ===
-	float scanline = sin(uv.y * 600.0) * 0.5 + 0.5;
+
+	// 3. Квантование палитры (PS1)
+	color = round(color * color_depth) / color_depth;
+
+	// 4. Дизеринг PS1 (по квантованным координатам, чтобы не «плавал»)
+	if (enable_dithering) {
+		float dither = fract(sin(dot(snapped * 300.0 + TIME, vec2(12.9898, 78.233))) * 43758.5453);
+		color += (dither - 0.5) / color_depth;
+	}
+
+	// 5. Сканлайны CRT (по обычному SCREEN_UV, чтобы шли ровно по строкам экрана)
+	float scanline = sin(SCREEN_UV.y * scanline_frequency) * 0.5 + 0.5;
 	color *= 1.0 - (scanline * scanline_intensity);
-	
-	// === 8. Мерцание яркости ===
-	float flicker = 1.0 + sin(TIME * 20.0) * flicker_amount * 0.5;
-	color *= flicker;
-	
-	// === 9. Виньетка (затемнение краёв) ===
-	float dist = distance(uv, vec2(0.5));
-	color *= 1.0 - (dist * vignette_strength);
-	
-	// === 10. Лёгкое обесцвечивание (VHS теряет насыщенность) ===
-	float lum = dot(color.rgb, vec3(0.299, 0.587, 0.114));
-	color.rgb = mix(vec3(lum), color.rgb, 0.85); // 15% обесцвечивание
-	
+
+	// 6. Виньетка
+	float dist = distance(SCREEN_UV, vec2(0.5));
+	color *= 1.0 - clamp(dist * vignette_strength, 0.0, 1.0);
+
+	// 7. Шум VHS (по обычному SCREEN_UV, чтобы рябил как помехи)
+	float noise = fract(sin(dot(SCREEN_UV * 100.0 + TIME, vec2(12.9898, 78.233))) * 43758.5453);
+	color += (noise - 0.5) * noise_amount;
+
+	// 8. Цветовой оттенок
+	color *= tint_color.rgb;
+
+	// Защита от выхода за пределы
+	color = clamp(color, vec3(0.0), vec3(1.0));
+
 	COLOR = vec4(color, 1.0);
 }

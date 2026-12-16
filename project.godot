@@ -19,11 +19,19 @@ config/icon="res://icon.svg"
 
 SettingsManager="*uid://wa7lu4h44jyw"
 
+[debug]
+
+gdscript/warnings/inference_on_variant=1
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [gui]
 
@@ -228,6 +236,7 @@ joypads/ignore_joypad_on_unfocused_application=true
 [physics]
 
 3d/physics_engine="Jolt Physics"
+jolt_physics_3d/limits/max_bodies=30000
 
 [rendering]
 

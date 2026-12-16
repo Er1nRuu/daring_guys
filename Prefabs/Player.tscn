@@ -10,19 +10,24 @@
 [ext_resource type="Script" uid="uid://de6af1xm2vu0c" path="res://Scripts/Player/Components/DanceOrbitComponent.gd" id="5_8afax"]
 [ext_resource type="Script" uid="uid://o63fqfhqxcln" path="res://Scripts/Player/Components/AnimationComponent.gd" id="6_t7w7j"]
 [ext_resource type="Script" uid="uid://bwyd0dpamaa16" path="res://Scripts/Player/Components/CrouchComponent.gd" id="7_t8lmw"]
-[ext_resource type="Shader" uid="uid://4np6mo1yfutr" path="res://Shaders/VHS.gdshader" id="11_k2qb3"]
+[ext_resource type="Shader" uid="uid://bqf6iui26sr6h" path="res://Shaders/VHS1.gdshader" id="11_k2qb3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wuv02"]
+shader = ExtResource("11_k2qb3")
+shader_parameter/pixel_count_x = 160
+shader_parameter/pixel_count_y = 120
+shader_parameter/color_depth = 32.0
+shader_parameter/enable_dithering = true
+shader_parameter/chromatic_aberration = 0.003
+shader_parameter/scanline_intensity = 0.25
+shader_parameter/scanline_frequency = 800.0
+shader_parameter/vignette_strength = 1.2
+shader_parameter/tint_color = Color(0.85, 1, 0.85, 1)
+shader_parameter/noise_amount = 0.08
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ykrsh"]
 radius = 0.34716797
 height = 1.9673157
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wuv02"]
-shader = ExtResource("11_k2qb3")
-shader_parameter/chromatic_aberration = 0.003
-shader_parameter/scanline_intensity = 0.25
-shader_parameter/vignette_strength = 1.2
-shader_parameter/tint_color = Color(0.85, 1, 0.85, 1)
-shader_parameter/noise_amount = 0.08
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1583780922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.267, 0)
@@ -45,7 +50,6 @@ script = ExtResource("4_wuv02")
 
 [node name="DanceOrbitComponent" type="Node" parent="Components" unique_id=1466611117]
 script = ExtResource("5_8afax")
-orbit_look_at_height = 0.8
 
 [node name="AnimationComponent" type="Node" parent="Components" unique_id=896251169]
 script = ExtResource("6_t7w7j")
@@ -53,6 +57,19 @@ script = ExtResource("6_t7w7j")
 [node name="CrouchComponent" type="Node" parent="Components" unique_id=68803726]
 script = ExtResource("7_t8lmw")
 camera_crouch_factor = 0.7
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=961502973]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1614039389]
+visible = false
+material = SubResource("ShaderMaterial_wuv02")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
 
 [node name="теркель" parent="." unique_id=587276972 instance=ExtResource("2_q6khf")]
 
@@ -116,7 +133,7 @@ spring_length = 3.5
 margin = 0.2
 
 [node name="Dance_Camera" type="Camera3D" parent="CameraPivot/DanceSpring" unique_id=1904816301]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1, -2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.496376, 2.0178642)
 current = true
 near = 0.001
 
@@ -131,18 +148,5 @@ shape = SubResource("CapsuleShape3D_ykrsh")
 stream = ExtResource("4_3c56n")
 volume_db = 1.0
 pitch_scale = 1.1
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=961502973]
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1614039389]
-visible = false
-material = SubResource("ShaderMaterial_wuv02")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0)
 
 [editable path="теркель"]

@@ -135,6 +135,27 @@ func _spawn_entrance_structure(surface_pos: Vector3) -> void:
 # ДИНАМИЧЕСКАЯ ШАХТА + ЛЕСТНИЦА + СВЕТ ШАХТЫ
 # =========================================================
 
+func _create_ladder_zone(parent: Node3D, depth: float, shaft_half: float) -> void:
+	var zone := Node3D.new()
+	zone.name = "LadderZone"
+	zone.add_to_group("ladder_zone")
+	parent.add_child(zone)
+
+	var ladder_z := -shaft_half + 0.08
+	zone.position = Vector3(0.0, -depth * 0.5, ladder_z)
+
+	var gt := parent.global_transform
+	var anchor_world: Vector3 = gt * Vector3(0.0, 0.0, ladder_z)
+	var top_y_world: float = (gt * Vector3(0.0, 0.30, ladder_z)).y
+	var bottom_y_world: float = (gt * Vector3(0.0, -depth + 0.30, ladder_z)).y
+	var exit_world: Vector3 = gt * Vector3(0.0, 0.38, -shaft_half - 0.55)
+
+	zone.set_meta("anchor_xz", Vector2(anchor_world.x, anchor_world.z))
+	zone.set_meta("top_y", top_y_world)
+	zone.set_meta("bottom_y", bottom_y_world)
+	zone.set_meta("top_exit_world", exit_world)
+
+
 func _build_shaft_and_ladder(parent: Node3D, depth: float) -> void:
 	if depth <= 0.1:
 		return
@@ -168,6 +189,8 @@ func _build_shaft_and_ladder(parent: Node3D, depth: float) -> void:
 	shaft_light.light_energy = 2.0
 	shaft_light.omni_range = 8.0
 	parent.add_child(shaft_light)
+
+	_create_ladder_zone(parent, depth, shaft_half)
 
 
 # =========================================================
@@ -225,7 +248,6 @@ func _spawn_player_point(entrance_pos: Vector3) -> void:
 func _spawn_and_place_player() -> void:
 	var player: Node3D = null
 
-	# 1. Ищем существующего игрока в группе "player"
 	var players := get_tree().get_nodes_in_group("player")
 	if not players.is_empty():
 		player = players[0] as Node3D
@@ -235,7 +257,6 @@ func _spawn_and_place_player() -> void:
 					p.queue_free()
 			player = null
 
-	# 2. Если игрока нет — инстансим префаб
 	if player == null and spawn_player_if_missing and player_prefab != null:
 		var inst := player_prefab.instantiate()
 		if inst is Node3D:
@@ -258,8 +279,6 @@ func _spawn_and_place_player() -> void:
 		player.global_position = _player_spawn_instance.global_position
 		print("WorldGenerator: player placed at ", player.global_position)
 
-	# Откладываем финальную подгонку на 1 физический кадр,
-	# чтобы рельеф/коллизии успели появиться в физике.
 	call_deferred("_finalize_player_spawn")
 
 
