@@ -45,8 +45,12 @@ extends Node3D
 @export var safe_radius_from_entrance: int = 4
 
 @export_group("Освещение")
+## Префаб лампы (корневой Node3D + внутри OmniLight3D/SpotLight3D и модель лампочки)
+@export var lamp_prefab: PackedScene
+@export_range(0.0, 1.0) var lamp_room_chance: float = 0.5
 @export_range(0.0, 1.0) var lamp_corridor_chance: float = 0.2
-@export var enable_light_shadows: bool = false
+@export var lamp_offset: Vector3 = Vector3(0.0, 2.6, 0.0)
+@export var enable_light_shadows: bool = true
 
 @export_group("Префабы бункера (7 шт)")
 @export var prefab_entrance: PackedScene
@@ -476,8 +480,10 @@ func _trigger_spawner(entrance_pos: Vector2i) -> void:
 
 # --- ЛАМПЫ ---
 func _place_lamps(corridors: Array[Vector2i], rooms: Array[Vector2i], rng: RandomNumberGenerator) -> void:
+	# В комнатах лампа теперь тоже ставится по шансу
 	for room in rooms:
-		lamps_data.append(room)
+		if rng.randf() < lamp_room_chance:
+			lamps_data.append(room)
 	for corr in corridors:
 		if rng.randf() < lamp_corridor_chance:
 			lamps_data.append(corr)
@@ -627,19 +633,33 @@ func _spawn_visuals() -> void:
 		mini_mesh.material_override = mini_mat
 		add_child(mini_mesh)
 
-	# 3. Лампы
+	# 3. Лампы (через префаб, с шансом и тенями)
 	for lamp_cell in lamps_data:
-		var light := OmniLight3D.new()
-		light.position = Vector3(
-			float(lamp_cell.x) * cell_size,
-			floor_height + 2.6,
-			float(lamp_cell.y) * cell_size
+		var lamp_pos := Vector3(
+			float(lamp_cell.x) * cell_size + lamp_offset.x,
+			floor_height + lamp_offset.y,
+			float(lamp_cell.y) * cell_size + lamp_offset.z
 		)
-		light.light_color = Color(1.0, 0.9, 0.6)
-		light.light_energy = 2.0
-		light.omni_range = cell_size * 1.8
-		light.shadow_enabled = enable_light_shadows
-		add_child(light)
+
+		if lamp_prefab != null:
+			var lamp_inst := lamp_prefab.instantiate() as Node3D
+			if lamp_inst != null:
+				add_child(lamp_inst)
+				lamp_inst.position = lamp_pos
+				# Прокидываем настройку теней внутрь префаба
+				var lights: Array[Node] = lamp_inst.find_children("*", "Light3D", true, false)
+				for node in lights:
+					if node is Light3D:
+						(node as Light3D).shadow_enabled = enable_light_shadows
+		else:
+			# Fallback, если префаб лампы ещё не назначен в инспекторе
+			var light := OmniLight3D.new()
+			light.position = lamp_pos
+			light.light_color = Color(1.0, 0.9, 0.6)
+			light.light_energy = 2.0
+			light.omni_range = cell_size * 1.8
+			light.shadow_enabled = enable_light_shadows
+			add_child(light)
 
 func _clear_visuals() -> void:
 	for child in get_children():

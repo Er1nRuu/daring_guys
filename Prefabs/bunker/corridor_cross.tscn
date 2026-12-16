@@ -6,50 +6,60 @@
 
 [node name="MeshInstance3D" type="CSGBox3D" parent="." unique_id=1641544102]
 transform = Transform3D(4, 0, 0, 0, 0.1, 0, 0, 0, 4, 0, 0, 0)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D10" type="CSGBox3D" parent="." unique_id=1025817387]
 transform = Transform3D(4, 0, 0, 0, 0.1, 0, 0, 0, 4, 0, 3, 0)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D2" type="CSGBox3D" parent="." unique_id=1570280297]
 transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 3, 0, 2.2649371e-07, 0, -0.1, 1.35, 1.5, 2)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D4" type="CSGBox3D" parent="." unique_id=1345698606]
 transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 3, 0, 2.2649371e-07, 0, -0.1, -1.35, 1.5, 2)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D3" type="CSGBox3D" parent="." unique_id=1788860097]
 transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 3, 0, 2.2649371e-07, 0, -0.1, 1.35, 1.5, -2)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D5" type="CSGBox3D" parent="." unique_id=550764046]
 transform = Transform3D(-1.5, 0, -1.509958e-08, 0, 3, 0, 2.2649371e-07, 0, -0.1, -1.35, 1.5, -2)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D6" type="CSGBox3D" parent="." unique_id=1054140419]
 transform = Transform3D(-6.556708e-08, 0, -0.1, 0, 3, 0, 1.5, 0, -4.371139e-09, 2, 1.5, 1.35)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D7" type="CSGBox3D" parent="." unique_id=1741791983]
 transform = Transform3D(-6.556708e-08, 0, 0.1, 0, 3, 0, -1.5, 0, -4.371139e-09, -2, 1.5, 1.35)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D8" type="CSGBox3D" parent="." unique_id=1708249901]
 transform = Transform3D(-6.556708e-08, 0, -0.1, 0, 3, 0, 1.5, 0, -4.371139e-09, 2, 1.5, -1.35)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true
 
 [node name="MeshInstance3D9" type="CSGBox3D" parent="." unique_id=10477853]
 transform = Transform3D(-6.556708e-08, 0, 0.1, 0, 3, 0, -1.5, 0, -4.371139e-09, -2, 1.5, -1.36)
+layers = 2
 material_override = ExtResource("1_br557")
 use_collision = true

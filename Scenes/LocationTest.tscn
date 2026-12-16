@@ -4,13 +4,9 @@
 [ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/world/Generation/BunkerGenerator.gd" id="2_gn7lm"]
 [ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/Camera/CameraFree.gd" id="3_mrenk"]
 [ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/Utils/DebugOverlay.gd" id="4_mrenk"]
-[ext_resource type="PackedScene" uid="uid://b0kq3r3meud8w" path="res://Prefabs/bunker/entrance_4x4.tscn" id="5_4yrlf"]
-[ext_resource type="PackedScene" uid="uid://cy02breyymh4y" path="res://Prefabs/bunker/room_4x4.tscn" id="6_i7wk7"]
-[ext_resource type="PackedScene" uid="uid://kn0p13yfyox3" path="res://Prefabs/bunker/corridor_dead_end.tscn" id="7_x7epo"]
-[ext_resource type="PackedScene" uid="uid://bx5qq14nlq6xa" path="res://Prefabs/bunker/corridor_straight.tscn" id="8_m2dhx"]
-[ext_resource type="PackedScene" uid="uid://cmrn5qkh7uk2n" path="res://Prefabs/bunker/corridor_turn.tscn" id="9_vt2g5"]
-[ext_resource type="PackedScene" uid="uid://8pr707h6dgjm" path="res://Prefabs/bunker/corridor_t.tscn" id="10_ip5gb"]
-[ext_resource type="PackedScene" uid="uid://d11fmfugiiwuk" path="res://Prefabs/bunker/corridor_cross.tscn" id="11_sd2id"]
+[ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="5_gn7lm"]
+
+[sub_resource type="Environment" id="Environment_gn7lm"]
 
 [node name="LocationTest_tscn" type="Node3D" unique_id=102885458]
 
@@ -28,13 +24,8 @@ script = ExtResource("1_mrenk")
 [node name="Generator" type="Node3D" parent="." unique_id=305996833]
 script = ExtResource("2_gn7lm")
 current_day = 150
-max_loot_per_room = 6
-grid_size = Vector2i(100, 100)
-prefab_entrance = ExtResource("5_4yrlf")
-prefab_room = ExtResource("6_i7wk7")
-prefab_corridor_dead_end = ExtResource("7_x7epo")
-prefab_corridor_straight = ExtResource("8_m2dhx")
-prefab_corridor_turn = ExtResource("9_vt2g5")
-prefab_corridor_t = ExtResource("10_ip5gb")
-prefab_corridor_cross = ExtResource("11_sd2id")
+lamp_prefab = ExtResource("5_gn7lm")
 use_random_seed = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=467399082]
+environment = SubResource("Environment_gn7lm")

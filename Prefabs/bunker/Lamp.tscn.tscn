@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dvaekuyn2uq5b"]
+
+[node name="Lamp_tscn" type="Node3D" unique_id=1387558543]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=414143474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10070801, 0)
+radius = 0.060058594
+height = 0.20043945
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=973477598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19492163, 0)
+radius = 0.10636254
+rings = 8
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1319377417]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.16427588, 0)
+light_color = Color(0.8156863, 0.78039217, 0.50980395, 1)
+light_energy = 10.0
+shadow_enabled = true
+distance_fade_enabled = true
+spot_range = 6.648724
+spot_angle = 48.1318

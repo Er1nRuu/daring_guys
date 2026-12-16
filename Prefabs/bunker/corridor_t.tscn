@@ -6,15 +6,18 @@
 
 [node name="MeshInstance3D" type="CSGBox3D" parent="." unique_id=57282338]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 0.1, 0, -4, 0, -1.7484555e-07, 0, 0, 0)
+layers = 2
 material_override = ExtResource("1_tlo7u")
 use_collision = true
 
 [node name="MeshInstance3D2" type="CSGBox3D" parent="." unique_id=141465033]
 transform = Transform3D(-1.7484555e-07, 0, 4, 0, 0.1, 0, -4, 0, -1.7484555e-07, 0, 3, 0)
+layers = 2
 material_override = ExtResource("1_tlo7u")
 use_collision = true
 
 [node name="MeshInstance3D3" type="CSGBox3D" parent="." unique_id=1249255381]
 transform = Transform3D(-1.7484554e-07, 0, 0.1, 0, 3, 0, -4, 0, -4.371139e-09, -2, 1.5, 0)
+layers = 2
 material_override = ExtResource("1_tlo7u")
 use_collision = true

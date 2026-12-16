@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://c2s66ixyxjh6u"]
+
+[ext_resource type="Script" uid="uid://clafgvg577f3n" path="res://Scripts/UI/MenuSlot.gd" id="1_hjenb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bldiw"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.06, 0.08, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bghm"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.06, 0.08, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kb2wh"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.06, 0.08, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.3, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjhwo"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.05, 0.06, 0.08, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="HotbarUI" type="CanvasLayer" unique_id=722290755]
+layer = 30
+script = ExtResource("1_hjenb")
+
+[node name="_Control_90" type="Control" parent="." unique_id=1419252601]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="_HBoxContainer_91" type="HBoxContainer" parent="_Control_90" unique_id=1997202644]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+offset_bottom = -20.0
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="_PanelContainer_92" type="PanelContainer" parent="_Control_90/_HBoxContainer_91" unique_id=496169226]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bldiw")
+metadata/slot_index = 0
+
+[node name="_VBoxContainer_93" type="VBoxContainer" parent="_Control_90/_HBoxContainer_91/_PanelContainer_92" unique_id=1865662511]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="_Label_94" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_92/_VBoxContainer_93" unique_id=1876218249]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "1"
+
+[node name="_Label_95" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_92/_VBoxContainer_93" unique_id=1862057356]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "— пусто —"
+autowrap_mode = 3
+
+[node name="_PanelContainer_96" type="PanelContainer" parent="_Control_90/_HBoxContainer_91" unique_id=56101419]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4bghm")
+metadata/slot_index = 1
+
+[node name="_VBoxContainer_97" type="VBoxContainer" parent="_Control_90/_HBoxContainer_91/_PanelContainer_96" unique_id=1823503693]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="_Label_98" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_96/_VBoxContainer_97" unique_id=729658053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "2"
+
+[node name="_Label_99" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_96/_VBoxContainer_97" unique_id=93323743]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "— пусто —"
+autowrap_mode = 3
+
+[node name="_PanelContainer_100" type="PanelContainer" parent="_Control_90/_HBoxContainer_91" unique_id=1291062249]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kb2wh")
+metadata/slot_index = 2
+
+[node name="_VBoxContainer_101" type="VBoxContainer" parent="_Control_90/_HBoxContainer_91/_PanelContainer_100" unique_id=2146187913]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="_Label_102" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_100/_VBoxContainer_101" unique_id=1406062374]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "3"
+
+[node name="_Label_103" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_100/_VBoxContainer_101" unique_id=2118775047]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "— пусто —"
+autowrap_mode = 3
+
+[node name="_PanelContainer_104" type="PanelContainer" parent="_Control_90/_HBoxContainer_91" unique_id=873889684]
+custom_minimum_size = Vector2(150, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kjhwo")
+metadata/slot_index = 3
+
+[node name="_VBoxContainer_105" type="VBoxContainer" parent="_Control_90/_HBoxContainer_91/_PanelContainer_104" unique_id=1011614545]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="_Label_106" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_104/_VBoxContainer_105" unique_id=1054042756]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "4"
+
+[node name="_Label_107" type="Label" parent="_Control_90/_HBoxContainer_91/_PanelContainer_104/_VBoxContainer_105" unique_id=409567574]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.5, 0.5, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "— пусто —"
+autowrap_mode = 3

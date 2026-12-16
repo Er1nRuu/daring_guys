@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
 [ext_resource type="Script" uid="uid://y2febjb8m0ay" path="res://Scripts/Test/TestLootSpawner.gd" id="7_2cgwh"]
 [ext_resource type="Script" uid="uid://d0eedm51vycq0" path="res://Scripts/Test/PlayerInventory.gd" id="8_iaow0"]
+[ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="9_2cgwh"]
 [ext_resource type="Script" uid="uid://cqdiyh2wdeh54" path="res://Scripts/Test/TestHUD.gd" id="9_qpfo2"]
 [ext_resource type="Script" uid="uid://dg3x5ebkebbmb" path="res://Scripts/Test/Trader.gd" id="10_iaow0"]
 
@@ -119,5 +120,8 @@ shape = SubResource("BoxShape3D_2cgwh")
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=684672295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.3221, 0.49939036, -0.54711914)
 size = Vector3(3.1895752, 0.0625, 4.9155273)
+
+[node name="Lamp_tscn" parent="." unique_id=1387558543 instance=ExtResource("9_2cgwh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.474654, 5.605749, 4.639719)
 
 [editable path="CharacterBody3D2/теркель"]

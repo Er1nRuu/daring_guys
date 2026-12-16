@@ -6,16 +6,39 @@
 [ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/world/Generation/BunkerGenerator.gd" id="4_d5oxj"]
 [ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://Scripts/world/Generation/MonsterSpawner.gd" id="4_g0pj6"]
 [ext_resource type="PackedScene" uid="uid://c1qj2sayggqvs" path="res://Prefabs/Tree.tscn" id="5_4e6cy"]
-[ext_resource type="PackedScene" uid="uid://b0kq3r3meud8w" path="res://Prefabs/bunker/entrance_4x4.tscn" id="5_d5oxj"]
-[ext_resource type="PackedScene" uid="uid://cy02breyymh4y" path="res://Prefabs/bunker/room_4x4.tscn" id="6_hlj8m"]
-[ext_resource type="PackedScene" uid="uid://kn0p13yfyox3" path="res://Prefabs/bunker/corridor_dead_end.tscn" id="7_bnm2d"]
-[ext_resource type="PackedScene" uid="uid://bx5qq14nlq6xa" path="res://Prefabs/bunker/corridor_straight.tscn" id="8_1dj0o"]
-[ext_resource type="PackedScene" uid="uid://cmrn5qkh7uk2n" path="res://Prefabs/bunker/corridor_turn.tscn" id="9_5f2ua"]
-[ext_resource type="PackedScene" uid="uid://8pr707h6dgjm" path="res://Prefabs/bunker/corridor_t.tscn" id="10_p5ob5"]
-[ext_resource type="PackedScene" uid="uid://d11fmfugiiwuk" path="res://Prefabs/bunker/corridor_cross.tscn" id="11_wcdqp"]
+[ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="8_1jowa"]
+[ext_resource type="Shader" uid="uid://droa4cuu7lney" path="res://Shaders/Sky.gdshader" id="11_0rqgs"]
 [ext_resource type="PackedScene" uid="uid://mypo0nedx3kg" path="res://Prefabs/bunker/BunkerEntranceStructure.tscn" id="13_hlj8m"]
 [ext_resource type="PackedScene" uid="uid://cnd11uevpthid" path="res://Prefabs/bunker/spawn_area.tscn.tscn" id="14_1dj0o"]
 [ext_resource type="Script" uid="uid://c67ukcu31bxsp" path="res://Scripts/world/PlayerSpawnPoint.gd" id="14_bnm2d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_icgjy"]
+shader = ExtResource("11_0rqgs")
+shader_parameter/time_of_day = 0.999999977648
+shader_parameter/sun_azimuth_deg = 23.0
+shader_parameter/cloud_coverage = 0.21999999508256
+shader_parameter/cloud_scale = 4.0
+shader_parameter/cloud_volume = 3.0
+shader_parameter/cloud_speed = 0.02999999932944
+shader_parameter/cloud_detail = 1.0
+shader_parameter/cloud_thickness = 0.69999998621626
+shader_parameter/stars_intensity = 0.10000000149012
+shader_parameter/stars_density = 2.0
+shader_parameter/stars_twinkle_speed = 2.0
+shader_parameter/sun_size = 0.05000000167628
+
+[sub_resource type="Sky" id="Sky_0rqgs"]
+sky_material = SubResource("ShaderMaterial_icgjy")
+
+[sub_resource type="Environment" id="Environment_bnm2d"]
+background_mode = 2
+sky = SubResource("Sky_0rqgs")
+ambient_light_color = Color(0.005078123, 0.005078123, 0.05078125, 1)
+ambient_light_energy = 0.01
+tonemap_mode = 2
+tonemap_exposure = 0.05
+ssil_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
 
 [node name="TestWorld" type="Node3D" unique_id=1679078221 node_paths=PackedStringArray("forest_gen", "bunker_root", "spawner", "bunker_entrance")]
 script = ExtResource("1_rdsav")
@@ -35,15 +58,7 @@ terrain_height = 5.0
 [node name="BunkerRoot" type="Node3D" parent="." unique_id=2107749677]
 script = ExtResource("4_d5oxj")
 current_day = 150
-grid_size = Vector2i(100, 100)
-prefab_entrance = ExtResource("5_d5oxj")
-prefab_room = ExtResource("6_hlj8m")
-prefab_corridor_dead_end = ExtResource("7_bnm2d")
-prefab_corridor_straight = ExtResource("8_1dj0o")
-prefab_corridor_turn = ExtResource("9_5f2ua")
-prefab_corridor_t = ExtResource("10_p5ob5")
-prefab_corridor_cross = ExtResource("11_wcdqp")
-monster_spawner_path = NodePath("../MonsterSpawner")
+lamp_prefab = ExtResource("8_1jowa")
 
 [node name="MonsterSpawner" type="Node3D" parent="." unique_id=243910171]
 script = ExtResource("4_g0pj6")
@@ -58,4 +73,9 @@ script = ExtResource("14_bnm2d")
 [node name="Camera3D" type="Node3D" parent="." unique_id=1610676657]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=261240730]
-transform = Transform3D(0.8660254, -2.1855694e-08, 0.5, -0.5, -3.7855173e-08, 0.8660254, 0, -1, -4.371139e-08, 0, 32.47415, 0)
+transform = Transform3D(0.8660254, -2.1855694e-08, 0.5, -0.5, -3.7855173e-08, 0.8660254, 0, -1, -4.371139e-08, 0, 37.301216, 0)
+light_cull_mask = 4294967293
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=938487258]
+environment = SubResource("Environment_bnm2d")
