@@ -10,11 +10,7 @@
 [ext_resource type="Script" uid="uid://de6af1xm2vu0c" path="res://Scripts/Player/Components/DanceOrbitComponent.gd" id="5_8afax"]
 [ext_resource type="Script" uid="uid://o63fqfhqxcln" path="res://Scripts/Player/Components/AnimationComponent.gd" id="6_t7w7j"]
 [ext_resource type="Script" uid="uid://bwyd0dpamaa16" path="res://Scripts/Player/Components/CrouchComponent.gd" id="7_t8lmw"]
-[ext_resource type="Script" uid="uid://jygmvcc4wbrm" path="res://Scripts/UI/UIManager.gd" id="8_wuv02"]
-[ext_resource type="PackedScene" uid="uid://ysx7saf363ga" path="res://UI/Menu.tscn" id="9_t7w7j"]
-[ext_resource type="PackedScene" uid="uid://c2s66ixyxjh6u" path="res://UI/HotbarUI.tscn" id="10_08l6w"]
 [ext_resource type="Shader" uid="uid://bqf6iui26sr6h" path="res://Shaders/VHS1.gdshader" id="11_k2qb3"]
-[ext_resource type="Script" uid="uid://16lm7qfnn0j7" path="res://Scripts/UI/HotbarUI.gd" id="12_08l6w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wuv02"]
 shader = ExtResource("11_k2qb3")
@@ -37,6 +33,16 @@ height = 1.9673157
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.267, 0)
 script = ExtResource("1_lhekp")
 gravity = 10
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1614039389]
+material = SubResource("ShaderMaterial_wuv02")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Components" type="Node" parent="." unique_id=1671732730]
 
@@ -61,27 +67,6 @@ script = ExtResource("6_t7w7j")
 [node name="CrouchComponent" type="Node" parent="Components" unique_id=68803726]
 script = ExtResource("7_t8lmw")
 camera_crouch_factor = 0.7
-
-[node name="UILayer" type="CanvasLayer" parent="." unique_id=301148135 groups=["ui_manager"]]
-process_mode = 3
-layer = 10
-script = ExtResource("8_wuv02")
-menu_prefab = ExtResource("9_t7w7j")
-slot_prefab = ExtResource("10_08l6w")
-dimmer_path = NodePath("Dimmer")
-
-[node name="Dimmer" type="ColorRect" parent="UILayer" unique_id=1614039389]
-material = SubResource("ShaderMaterial_wuv02")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0)
-
-[node name="HotbarUI" type="CanvasLayer" parent="UILayer" unique_id=1020990215]
-script = ExtResource("12_08l6w")
 
 [node name="теркель" parent="." unique_id=587276972 instance=ExtResource("2_q6khf")]
 
