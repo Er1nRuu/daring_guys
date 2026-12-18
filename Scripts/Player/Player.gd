@@ -29,6 +29,9 @@ var _pickup_prompt: Label = null
 var _look_target: Node3D = null
 var _toast: GameToast
 
+## Если true — при смерти лут не засчитывается (используется таймером забега)
+var lost_everything := false
+
 @onready var ladder_detector: Area3D = $LadderDetector
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var visuals: Node3D = get_node_or_null("теркель")
@@ -97,9 +100,12 @@ func _physics_process(delta: float) -> void:
 	var speed_mult := 1.0
 	var crouch_factor := 1.0
 
+	if has_node("/root/WeatherSystem"):
+		speed_mult *= $"/root/WeatherSystem".get_speed_multiplier()
+
 	if crouch_comp:
 		crouch_comp.update(delta)
-		speed_mult = crouch_comp.get_speed_multiplier()
+		speed_mult *= crouch_comp.get_speed_multiplier()
 		crouch_factor = crouch_comp.get_crouch_factor()
 
 	if movement_comp:

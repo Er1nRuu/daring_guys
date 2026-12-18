@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 SettingsManager="*uid://wa7lu4h44jyw"
+WeatherSystem="*res://Scripts/Systems/WeatherSystem.gd"
+RunTimer="*res://Scripts/Systems/RunTimer.gd"
 
 [debug]
 

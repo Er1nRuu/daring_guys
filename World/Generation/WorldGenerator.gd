@@ -68,12 +68,24 @@ var _player_instance: Node3D = null
 
 
 func _ready() -> void:
+	# Параметры забега из лобби (карта, сид, погода) имеют приоритет над экспортными
+	var map_data := RunData.selected_map()
+	if not map_data.is_empty():
+		debug_seed = int(map_data.get("seed", debug_seed))
+		if spawner and "biome" in spawner:
+			spawner.set("biome", str(map_data.get("biome", spawner.get("biome"))))
 	generate_world(debug_seed)
 
 
 func generate_world(seed_val: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_val
+
+	# Погода: "random" или неизвестный id -> розыгрыш по таблице карты
+	if RunData.weather == "random" or RunData.weather == "" or not GameCatalog.weather_profiles.has(RunData.weather):
+		RunData.weather = GameCatalog.roll_weather(RunData.selected_map(), rng)
+	if spawner and "weather" in spawner:
+		spawner.set("weather", RunData.weather)
 
 	var entrance_pos := Vector3(rng.randf_range(-15.0, 15.0), 0.0, rng.randf_range(-15.0, 15.0))
 	if bunker_entrance:
@@ -106,6 +118,13 @@ func generate_world(seed_val: int) -> void:
 	_spawn_entrance_structure(entrance_pos)
 	_spawn_player_point(entrance_pos)
 	_spawn_and_place_player()
+
+	# Погода и таймер забега — после того как мир собран
+	if has_node("/root/WeatherSystem"):
+		$"/root/WeatherSystem".apply_for_new_run()
+		$"/root/WeatherSystem".bind_world(get_tree().current_scene if get_tree().current_scene else self)
+	if has_node("/root/RunTimer"):
+		$"/root/RunTimer".start_run()
 
 
 # =========================================================

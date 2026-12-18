@@ -1,0 +1,152 @@
+[gd_scene load_steps=2 format=3 uid="uid://clobby5m7apx1"]
+
+[ext_resource type="Script" path="res://Scripts/UI/Lobby.gd" id="1_lobby"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "ЛОББИ — ВЫБОР КАРТЫ"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 30
+
+[node name="Main" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 84.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBox" type="HBoxContainer" parent="Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="LeftPanel" type="PanelContainer" parent="Main/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Main/HBox/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapsHeader" type="Label" parent="Main/HBox/LeftPanel/VBox"]
+layout_mode = 2
+text = "КАРТЫ"
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.78, 0.85, 0.35, 1)
+
+[node name="MapList" type="ItemList" parent="Main/HBox/LeftPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+
+[node name="RightPanel" type="PanelContainer" parent="Main/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="Main/HBox/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="MapTitle" type="Label" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+text = "—"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.92, 0.8, 1)
+
+[node name="MapDesc" type="Label" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+text = "Выберите карту"
+autowrap_mode = 3
+
+[node name="MapStats" type="Label" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+text = ""
+theme_override_colors/font_color = Color(0.65, 0.7, 0.6, 1)
+
+[node name="Sep1" type="HSeparator" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+
+[node name="WeatherRow" type="HBoxContainer" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WeatherLabel" type="Label" parent="Main/HBox/RightPanel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Погода:"
+
+[node name="WeatherOption" type="OptionButton" parent="Main/HBox/RightPanel/VBox/WeatherRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimeRow" type="HBoxContainer" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TimeCheck" type="CheckBox" parent="Main/HBox/RightPanel/VBox/TimeRow"]
+layout_mode = 2
+button_pressed = true
+text = "Ограничение по времени"
+
+[node name="TimeSpin" type="SpinBox" parent="Main/HBox/RightPanel/VBox/TimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 60.0
+max_value = 3600.0
+step = 30.0
+value = 600.0
+suffix = " сек"
+
+[node name="TimeHint" type="Label" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+text = "Если не успеете эвакуироваться — игрок умирает и теряет весь лут."
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.55, 0.4, 1)
+
+[node name="Spacer" type="Control" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 46)
+text = "НАЧАТЬ РЕЙД"
+theme_override_font_sizes/font_size = 20
+
+[node name="BackButton" type="Button" parent="Main/HBox/RightPanel/VBox"]
+layout_mode = 2
+text = "НАЗАД В МЕНЮ"
