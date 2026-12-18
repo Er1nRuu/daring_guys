@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://cloadscr9k2tz"]
+
+[ext_resource type="Script" path="res://Scripts/UI/LoadingScreen.gd" id="1_load"]
+
+[node name="Loading" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_load")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.03, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(460, 0)
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "ЗАГРУЗКА РЕЙДА"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.78, 0.85, 0.35, 1)
+
+[node name="MapLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Карта: —"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+
+[node name="Progress" type="ProgressBar" parent="Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 26)
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Подготовка..."
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.7, 0.75, 0.65, 1)

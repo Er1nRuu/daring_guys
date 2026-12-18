@@ -110,6 +110,10 @@ func _get_modified_passive_rate() -> float:
 		"Fog": rate *= 1.2
 		"Rain": rate *= 0.8
 		"Clear": rate *= 1.0
+
+	# Погодный множитель из единого профиля GameCatalog/WeatherSystem
+	if has_node("/root/WeatherSystem"):
+		rate *= $"/root/WeatherSystem".get_threat_multiplier()
 	return rate
 
 func add_action_threat(base_amount: float) -> void:
