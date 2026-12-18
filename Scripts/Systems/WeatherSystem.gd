@@ -33,8 +33,18 @@ func apply_for_new_run() -> void:
 func bind_world(world_root: Node) -> void:
 	if current_weather_id == "":
 		apply_for_new_run()
+	# _find_sky_material() заодно кэширует Environment в _environment,
+	# отдельного метода _find_environment() нет.
+	_environment = null
+	_sky_material = null
 	_find_sky_material(world_root)
-	_find_environment(world_root)
+	# Если неба со Sky-шейдером нет — ищем любой WorldEnvironment (туман всё равно нужен).
+	if _environment == null:
+		for env_node in _find_all_of_type(world_root, WorldEnvironment):
+			var we := env_node as WorldEnvironment
+			if we.environment != null:
+				_environment = we.environment
+				break
 	_apply_sky()
 	_apply_environment()
 	_apply_directional_light(world_root)
