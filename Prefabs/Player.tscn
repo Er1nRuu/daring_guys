@@ -32,7 +32,6 @@ height = 1.9673157
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1583780922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.267, 0)
 script = ExtResource("1_lhekp")
-gravity = 10
 
 [node name="Dimmer" type="ColorRect" parent="." unique_id=1614039389]
 material = SubResource("ShaderMaterial_wuv02")

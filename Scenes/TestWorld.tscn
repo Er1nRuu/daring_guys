@@ -14,7 +14,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_icgjy"]
 shader = ExtResource("11_0rqgs")
-shader_parameter/time_of_day = 0.999999977648
+shader_parameter/time_of_day = 0.0
 shader_parameter/sun_azimuth_deg = 23.0
 shader_parameter/cloud_coverage = 0.21999999508256
 shader_parameter/cloud_scale = 4.0
@@ -33,7 +33,7 @@ sky_material = SubResource("ShaderMaterial_icgjy")
 [sub_resource type="Environment" id="Environment_bnm2d"]
 background_mode = 2
 sky = SubResource("Sky_0rqgs")
-ambient_light_color = Color(0.005078123, 0.005078123, 0.05078125, 1)
+ambient_light_color = Color(0.05043875, 0.050781246, 0.04775985, 1)
 ambient_light_energy = 0.01
 tonemap_mode = 2
 tonemap_exposure = 0.05

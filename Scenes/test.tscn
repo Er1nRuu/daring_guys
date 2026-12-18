@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://duqsfww4l0ntw" path="res://Scripts/test_anim.gd" id="3_i3aeo"]
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
 [ext_resource type="Script" uid="uid://y2febjb8m0ay" path="res://Scripts/Test/TestLootSpawner.gd" id="7_2cgwh"]
-[ext_resource type="Script" uid="uid://d0eedm51vycq0" path="res://Scripts/Test/PlayerInventory.gd" id="8_iaow0"]
 [ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="9_2cgwh"]
 [ext_resource type="Script" uid="uid://cqdiyh2wdeh54" path="res://Scripts/Test/TestHUD.gd" id="9_qpfo2"]
 [ext_resource type="Script" uid="uid://dg3x5ebkebbmb" path="res://Scripts/Test/Trader.gd" id="10_iaow0"]
@@ -88,9 +87,6 @@ loot_count = 40
 portable_container_count = 5
 stationary_container_count = 0
 spawn_radius = 15.0
-
-[node name="PlayerInventory" type="Node" parent="." unique_id=1765791754]
-script = ExtResource("8_iaow0")
 
 [node name="TestHUD" type="CanvasLayer" parent="." unique_id=280841124]
 script = ExtResource("9_qpfo2")
