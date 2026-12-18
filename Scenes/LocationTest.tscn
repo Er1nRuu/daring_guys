@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0rdr3trw6f41"]
 
-[ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://Scripts/world/Generation/MonsterSpawner.gd" id="1_mrenk"]
-[ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://Scripts/world/Generation/BunkerGenerator.gd" id="2_gn7lm"]
+[ext_resource type="Script" uid="uid://bo7nhahewstcy" path="res://World/Generation/MonsterSpawner.gd" id="1_mrenk"]
+[ext_resource type="Script" uid="uid://deuf5k3gtlljm" path="res://World/Generation/BunkerGenerator.gd" id="2_gn7lm"]
 [ext_resource type="Script" uid="uid://bn41mxggj52v" path="res://Scripts/Camera/CameraFree.gd" id="3_mrenk"]
 [ext_resource type="Script" uid="uid://dikralxa4cnis" path="res://Scripts/Utils/DebugOverlay.gd" id="4_mrenk"]
 [ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="5_gn7lm"]

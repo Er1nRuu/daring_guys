@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://ysx7saf363ga"]
 
-[ext_resource type="Script" uid="uid://c873hx8qgbbjx" path="res://Scripts/UI/main_menu.gd" id="1_6pedr"]
-[ext_resource type="Script" uid="uid://dbjlsoo1flrmj" path="res://Scripts/UI/menu.gd" id="1_syfuq"]
-[ext_resource type="PackedScene" uid="uid://cfxq1kwrgqd4y" path="res://UI/SettingsMenu.tscn" id="2_6pedr"]
-[ext_resource type="PackedScene" uid="uid://c1p4i6f0cjywa" path="res://UI/ExitDialog.tscn" id="4_s2c3o"]
+[ext_resource type="Script" uid="uid://do67co42yqxgc" path="res://Scripts/UI/MainMenu.gd" id="1_8saeu"]
+[ext_resource type="PackedScene" uid="uid://cfxq1kwrgqd4y" path="res://UI/SettingsMenu.tscn" id="2_ghw46"]
+[ext_resource type="PackedScene" uid="uid://c1p4i6f0cjywa" path="res://UI/ExitDialog.tscn" id="3_df05h"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_beu5a"]
 font_size = 50
@@ -17,7 +16,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 24
 size_flags_vertical = 17
-script = ExtResource("1_syfuq")
+script = ExtResource("1_8saeu")
 
 [node name="Main" type="Control" parent="." unique_id=148209751]
 layout_mode = 1
@@ -62,7 +61,6 @@ offset_right = 48.5
 offset_bottom = 50.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_6pedr")
 
 [node name="play_button" type="Button" parent="Main/MainMenu" unique_id=799721004]
 layout_mode = 2
@@ -80,11 +78,11 @@ text = "Настройки"
 layout_mode = 2
 text = "Выход"
 
-[node name="SettingsPanel" parent="." unique_id=1563475127 instance=ExtResource("2_6pedr")]
+[node name="SettingsPanel" parent="." unique_id=1563475127 instance=ExtResource("2_ghw46")]
 visible = false
 layout_mode = 1
 
-[node name="ExitDialog" parent="." unique_id=430454266 instance=ExtResource("4_s2c3o")]
+[node name="ExitDialog" parent="." unique_id=430454266 instance=ExtResource("3_df05h")]
 visible = false
 layout_mode = 1
 

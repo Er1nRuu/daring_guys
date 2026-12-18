@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://jod2jg5fq3rk" path="res://Assets/теркель.glb" id="4_5wyu1"]
 [ext_resource type="Script" uid="uid://y2febjb8m0ay" path="res://Scripts/Test/TestLootSpawner.gd" id="7_2cgwh"]
 [ext_resource type="PackedScene" uid="uid://dvaekuyn2uq5b" path="res://Prefabs/bunker/Lamp.tscn.tscn" id="9_2cgwh"]
+[ext_resource type="Script" uid="uid://cfru5parlxwn0" path="res://Scripts/world/EvacuationPoint.gd" id="9_iaow0"]
 [ext_resource type="Script" uid="uid://cqdiyh2wdeh54" path="res://Scripts/Test/TestHUD.gd" id="9_qpfo2"]
 [ext_resource type="Script" uid="uid://dg3x5ebkebbmb" path="res://Scripts/Test/Trader.gd" id="10_iaow0"]
 
@@ -20,6 +21,8 @@ height = 2.4904785
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2cgwh"]
 size = Vector3(3.0151367, 0.40348816, 4.7165527)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qpfo2"]
 
 [node name="Node3D" type="Node3D" unique_id=1951874026]
 
@@ -119,5 +122,13 @@ size = Vector3(3.1895752, 0.0625, 4.9155273)
 
 [node name="Lamp_tscn" parent="." unique_id=1387558543 instance=ExtResource("9_2cgwh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.474654, 5.605749, 4.639719)
+
+[node name="EvacuationPoint" type="Area3D" parent="." unique_id=273544104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.758373, 0, 14.871683)
+script = ExtResource("9_iaow0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EvacuationPoint" unique_id=995336882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0276709, 0)
+shape = SubResource("BoxShape3D_qpfo2")
 
 [editable path="CharacterBody3D2/теркель"]

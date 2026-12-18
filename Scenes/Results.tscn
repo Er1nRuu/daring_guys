@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c38lhc5iupkuy"]
+
+[ext_resource type="Script" uid="uid://ctfx8uv4k2uah" path="res://Scripts/UI/ResultsScreen.gd" id="1_fhok7"]
+
+[node name="Results" type="Control" unique_id=1452849866]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_fhok7")

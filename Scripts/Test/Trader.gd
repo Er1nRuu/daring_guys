@@ -1,30 +1,53 @@
 class_name Trader
 extends Area3D
 
+signal sold(total: int)
+
 var _ui: CanvasLayer
 var _panel: PanelContainer
 var _label: RichTextLabel
 var _visible_state: bool = false
+var _deposit: LootContainer = null
 
 
 func _ready() -> void:
 	add_to_group("trader")
+	collision_layer = 1
+	collision_mask = 1
+	monitoring = true
+	monitorable = true
 	_ensure_visuals()
 	_ensure_crate()
 	_build_ui()
 
 
 func _ensure_crate() -> void:
-	if get_node_or_null("DepositCrate") != null:
+	_deposit = get_node_or_null("DepositCrate") as LootContainer
+	if _deposit != null:
+		_deposit.set_meta("container_data", {
+			"name": "Ящик продажи",
+			"is_sell_point": true,
+			"is_deposit": true
+		})
 		return
-	var crate := LootContainer.new()
-	crate.name = "DepositCrate"
-	crate.container_name = "Ящик продажи"
-	crate.is_portable = false
-	crate.capacity_weight = 500.0
-	crate.max_items = 128
-	add_child(crate)
-	crate.position = Vector3(2.8, 0.0, 0.0)
+
+	_deposit = LootContainer.new()
+	_deposit.name = "DepositCrate"
+	_deposit.container_name = "Ящик продажи"
+	_deposit.is_portable = false
+	_deposit.capacity_weight = 500.0
+	_deposit.max_items = 128
+	add_child(_deposit)
+	_deposit.position = Vector3(2.8, 0.0, 0.0)
+	_deposit.set_meta("container_data", {
+		"name": "Ящик продажи",
+		"is_sell_point": true,
+		"is_deposit": true
+	})
+
+
+func get_deposit() -> LootContainer:
+	return _deposit
 
 
 func _ensure_visuals() -> void:
@@ -55,7 +78,7 @@ func _ensure_visuals() -> void:
 		label.position = Vector3(0, 2.3, 0)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		label.font_size = 28
-		label.text = "Торговец\n[E] сдать рюкзак"
+		label.text = "Торговец\n[E] сдать ящик"
 		add_child(label)
 
 
@@ -81,15 +104,15 @@ func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.05, 0.05, 0.05, 0.95)
-	style.corner_radius_top_left = 10
-	style.corner_radius_top_right = 10
-	style.corner_radius_bottom_left = 10
-	style.corner_radius_bottom_right = 10
-	style.border_color = Color(1.0, 0.85, 0.3, 0.5)
-	style.border_width_left = 1
-	style.border_width_right = 1
-	style.border_width_top = 1
-	style.border_width_bottom = 1
+	style.corner_radius_top_left = 4
+	style.corner_radius_top_right = 4
+	style.corner_radius_bottom_left = 4
+	style.corner_radius_bottom_right = 4
+	style.border_color = Color(0.78, 0.85, 0.35, 0.6)
+	style.border_width_left = 2
+	style.border_width_right = 2
+	style.border_width_top = 2
+	style.border_width_bottom = 2
 	style.content_margin_left = 28
 	style.content_margin_right = 28
 	style.content_margin_top = 24
@@ -111,12 +134,12 @@ func is_ui_open() -> bool:
 	return _visible_state
 
 
-func sell(container: LootContainer) -> void:
-	if container == null or not is_instance_valid(container):
-		return
+func sell_deposit() -> int:
+	if _deposit == null or not is_instance_valid(_deposit):
+		return 0
 
 	var agg: Dictionary = {}
-	for item in container.items:
+	for item in _deposit.items:
 		var nm: String = str(item.get("name", "?"))
 		var val: int = int(item.get("value", 0))
 		if not agg.has(nm):
@@ -124,19 +147,21 @@ func sell(container: LootContainer) -> void:
 		agg[nm]["count"] += 1
 		agg[nm]["total"] += val
 
-	var total_sum: int = container.get_total_value()
-	var count_items: int = container.items.size()
+	var total_sum: int = _deposit.get_total_value()
+	var count_items: int = _deposit.items.size()
 
-	container.items.clear()
-	container.current_weight = 0.0
-	container._update_label()
+	_deposit.items.clear()
+	_deposit.current_weight = 0.0
+	_deposit._update_label()
 
 	_show_result(agg, total_sum, count_items)
+	sold.emit(total_sum)
+	return total_sum
 
 
 func _show_result(agg: Dictionary, total_sum: int, count_items: int) -> void:
 	if count_items == 0:
-		_label.text = "[center]Торговец смотрит на пустой рюкзак...[/center]\n\n[center][color=#aaaaaa][E / Esc] закрыть[/color][/center]"
+		_label.text = "[center]Торговец смотрит на пустой ящик...[/center]\n\n[center][color=#aaaaaa][E / Esc] закрыть[/color][/center]"
 	else:
 		var text := "[center][font_size=24]Торговец оценил хабар:[/font_size][/center]\n\n"
 		for nm in agg.keys():
