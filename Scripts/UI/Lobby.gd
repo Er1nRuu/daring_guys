@@ -39,12 +39,19 @@ func _fill_maps() -> void:
 		map_list.add_item(str(m.get("name", "?")))
 
 
+# OptionButton.add_item принимает только int-id, поэтому id погоды (строка)
+# храним в параллельном массиве _weather_ids по индексу пункта.
+var _weather_ids: Array[String] = []
+
 func _fill_weather() -> void:
 	weather_option.clear()
-	weather_option.addItem("Случайная", "random")
+	_weather_ids.clear()
+	_weather_ids.append("random")
+	weather_option.add_item("Случайная")
 	for id in GameCatalog.weather_names():
 		var p: Dictionary = GameCatalog.weather_profiles[id]
-		weather_option.addItem(str(p.get("name", id)), id)
+		_weather_ids.append(id)
+		weather_option.add_item(str(p.get("name", id)))
 	weather_option.select(0)
 
 
@@ -68,7 +75,7 @@ func _show_map(index: int) -> void:
 
 
 func _on_weather_selected(index: int) -> void:
-	RunData.weather = str(weather_option.get_item_id(index))
+	RunData.weather = _weather_ids[index] if index >= 0 and index < _weather_ids.size() else "random"
 
 
 func _on_time_toggled(on: bool) -> void:
